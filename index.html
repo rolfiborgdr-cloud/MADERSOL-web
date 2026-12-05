@@ -6,7 +6,7 @@
     <title>MADERSOL | Casas de Madera y Cabañas • Misiones</title>
     
     <!-- Favicon SVG en pestaña: Logo Madersol -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D46820'/%3E%3Cpath d='M4 17 C8 12, 12 21, 16 16 C20 11, 24 20, 28 15 C26 23, 20 27, 16 27 C10 27, 5 22, 4 17 Z' fill='%23EDE4D4' opacity='0.9'/%3E%3Cpath d='M10 12 L14 12 L14 20 L10 20 Z' fill='%233A1E0B'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D46820'/%3E%3Cpath d='M4 17 C8 12, 12 21, 16 16 C20 11, 24 20, 28 15 C26 23, 20 27, 16 27 C10 27, 5 22, 4 17 Z' fill='%23EDE4D4' opacity='0.9'/%3E%3Cpath d='M10 12 L 14 12 L 14 20 L 10 20 Z' fill='%233A1E0B'/%3E%3C/svg%3E">
 
     <!-- Metaetiquetas Básicas & SEO -->
     <meta name="description" content="Venta y armado de casas de madera, cabañas, planos y módulos prefabricados de pino misionero de primera calidad. Envíos con transporte propio.">
@@ -249,7 +249,7 @@
                         Nuestros Modelos &amp; Servicios
                     </h2>
                     <p class="text-msWood-dark/80 text-sm sm:text-base mt-2 max-w-xl">
-                        Explorá nuestras casas prefabricadas, oficinas, transporte propio, cabañas de pino, lotes de madera estructural y planos técnicos.
+                        Explorá nuestras casas prefabricadas, oficinas, transporte propio, cabañas de pino, lotes de madera estructural y planos técnicos. Tocá cualquier foto para ampliarla en pantalla completa.
                     </p>
                 </div>
 
@@ -721,16 +721,24 @@
 
     <!-- ==================== MODAL DE FICHA DE MODELO, TRANSPORTE Y PLANOS ==================== -->
     <div id="modalOverlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300" onclick="closeModelModal()">
-        <div id="modalContainer" class="bg-msCream-150 border-2 border-msCream-border rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
+        <div id="modalContainer" class="bg-msCream-150 border-2 border-msCream-border rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform scale-95 transition-all duration-300 max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
             
-            <div id="modalImgWrapper" class="relative h-64 sm:h-80 w-full overflow-hidden bg-msWood shrink-0 select-none">
-                <img id="mImg" src="" alt="Modelo Madersol" class="w-full h-full object-cover transition-opacity duration-300">
+            <!-- Visor Superior (clic en la imagen abre pantalla completa) -->
+            <div id="modalImgWrapper" onclick="openLightboxFromModal(event)" class="relative h-64 sm:h-80 w-full overflow-hidden bg-msWood shrink-0 select-none cursor-zoom-in group/modalimg">
+                <img id="mImg" src="" alt="Modelo Madersol" class="w-full h-full object-cover transition-all duration-300 group-hover/modalimg:scale-[1.02]">
                 
-                <button onclick="closeModelModal()" class="absolute top-4 right-4 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white transition-colors z-20" aria-label="Cerrar modal">
+                <!-- Botón Pantalla Completa -->
+                <button onclick="openLightboxFromModal(event)" class="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-black/60 hover:bg-msOrange text-white text-xs font-bold flex items-center gap-1.5 transition-colors z-20 backdrop-blur-xs" aria-label="Ver imagen en pantalla completa">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                    <span>Pantalla completa</span>
+                </button>
+
+                <!-- Botón Cerrar -->
+                <button onclick="event.stopPropagation(); closeModelModal();" class="absolute top-4 right-4 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white transition-colors z-20" aria-label="Cerrar modal">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
 
-                <span id="mTag" class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-lg bg-msWood-dark/90 text-white font-bold text-xs uppercase tracking-wider border border-msCream-border z-20"></span>
+                <span id="mTag" class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-lg bg-msWood-dark/90 text-white font-bold text-xs uppercase tracking-wider border border-msCream-border z-20 pointer-events-none"></span>
 
                 <button id="modalPrevBtn" onclick="prevModalPhoto(event)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all z-20" aria-label="Imagen anterior">
                     <i data-lucide="chevron-left" class="w-6 h-6"></i>
@@ -739,7 +747,7 @@
                     <i data-lucide="chevron-right" class="w-6 h-6"></i>
                 </button>
 
-                <div id="modalPhotoBadge" class="absolute bottom-4 right-4 px-2.5 py-1 rounded bg-black/60 text-white text-[11px] font-bold z-20 flex items-center gap-1">
+                <div id="modalPhotoBadge" class="absolute bottom-4 right-4 px-2.5 py-1 rounded bg-black/60 text-white text-[11px] font-bold z-20 flex items-center gap-1 pointer-events-none">
                     <i data-lucide="camera" class="w-3.5 h-3.5 text-msOrange"></i>
                     <span id="modalPhotoIndex">1 / 1</span>
                 </div>
@@ -770,7 +778,7 @@
                     </div>
                 </div>
 
-                <!-- Lista de los 3 Planos PDF (solo visible cuando se abre la tarjeta Planos) -->
+                <!-- Lista de los 3 Planos PDF -->
                 <div id="planosFilesBox" class="hidden mb-5 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-black uppercase tracking-wider text-msWood-deep flex items-center gap-2">
@@ -817,6 +825,39 @@
         </div>
     </div>
 
+    <!-- ==================== VISOR LIGHTBOX EN PANTALLA COMPLETA ==================== -->
+    <div id="lightboxOverlay" class="fixed inset-0 hidden items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-md opacity-0 transition-opacity duration-300 select-none" style="z-index: 99999;" onclick="closeLightbox()">
+        
+        <!-- Título superior izquierdo -->
+        <div class="absolute top-5 left-5 right-20 pointer-events-none" style="z-index: 100000;">
+            <span id="lightboxTitle" class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-msCream-50 font-bold text-xs sm:text-sm backdrop-blur-md truncate max-w-full"></span>
+        </div>
+
+        <!-- Botón Cerrar -->
+        <button onclick="event.stopPropagation(); closeLightbox();" class="absolute top-5 right-5 p-3 rounded-full bg-white/15 hover:bg-msOrange text-white transition-all hover:scale-105" style="z-index: 100000;" aria-label="Cerrar pantalla completa">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Flechas de navegación -->
+        <button id="lightboxPrevBtn" onclick="prevLightboxPhoto(event)" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/15 hover:bg-msOrange text-white transition-all hover:scale-105" style="z-index: 100000;" aria-label="Foto anterior">
+            <i data-lucide="chevron-left" class="w-7 h-7"></i>
+        </button>
+        <button id="lightboxNextBtn" onclick="nextLightboxPhoto(event)" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/15 hover:bg-msOrange text-white transition-all hover:scale-105" style="z-index: 100000;" aria-label="Siguiente foto">
+            <i data-lucide="chevron-right" class="w-7 h-7"></i>
+        </button>
+
+        <!-- Imagen Ampliada Centrada -->
+        <div class="relative w-full h-full flex items-center justify-center pointer-events-none">
+            <img id="lightboxImg" src="" alt="Vista en pantalla completa" class="max-w-[94vw] max-h-[82vh] object-contain rounded-xl shadow-2xl transition-opacity duration-200 pointer-events-auto" onclick="event.stopPropagation()">
+        </div>
+
+        <!-- Contador e indicación inferior -->
+        <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 pointer-events-none" style="z-index: 100000;">
+            <div id="lightboxCounter" class="px-4 py-1.5 rounded-full bg-white/15 text-white font-bold text-xs tracking-wider backdrop-blur-md"></div>
+            <span class="text-[11px] text-white/55 hidden sm:inline">Tocá afuera o presioná Esc para cerrar</span>
+        </div>
+    </div>
+
     <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
     <script>
         // Detector automático de extensiones (.webp, .jpg, .jfif, .jpeg, .png)
@@ -835,6 +876,24 @@
         function handleCardOrModalImgError(imgEl, fullPath, finalFallback) {
             const basePath = fullPath.replace(/\.[^/.]+$/, '');
             handleSmartImageFallback(imgEl, basePath, finalFallback);
+        }
+
+        // Soporte táctil (swipe izquierda/derecha en celular)
+        function attachSwipeListener(element, onSwipeLeft, onSwipeRight) {
+            let startX = 0;
+            let startY = 0;
+            element.addEventListener('touchstart', (e) => {
+                startX = e.changedTouches[0].screenX;
+                startY = e.changedTouches[0].screenY;
+            }, { passive: true });
+            element.addEventListener('touchend', (e) => {
+                const diffX = e.changedTouches[0].screenX - startX;
+                const diffY = e.changedTouches[0].screenY - startY;
+                if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+                    if (diffX < 0) onSwipeLeft();
+                    else onSwipeRight();
+                }
+            }, { passive: true });
         }
 
         // Menú móvil
@@ -933,7 +992,6 @@
         window.addEventListener('scroll', handleScrollEffects, { passive: true });
 
         // ==================== ILUSTRACIONES TÉCNICAS DE RESPALDO PARA LOS 3 PLANOS ====================
-        // Se muestran automáticamente si todavía no exportaste los PDFs a imagen JPG/PNG
         const planoFallback1 = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520"><rect width="800" height="520" fill="#2A1609"/><g stroke="#583115" stroke-width="1" opacity="0.45"><path d="M0 60H800M0 120H800M0 180H800M0 240H800M0 300H800M0 360H800M0 420H800M0 480H800"/><path d="M80 0V520M160 0V520M240 0V520M320 0V520M400 0V520M480 0V520M560 0V520M640 0V520M720 0V520"/></g><rect x="210" y="90" width="380" height="310" fill="#FAF6EE" fill-opacity="0.06" stroke="#D96B1E" stroke-width="2" stroke-dasharray="8 5"/><rect x="230" y="110" width="340" height="270" fill="none" stroke="#FAF6EE" stroke-width="4"/><line x1="400" y1="110" x2="400" y2="380" stroke="#FAF6EE" stroke-width="3"/><line x1="400" y1="245" x2="570" y2="245" stroke="#FAF6EE" stroke-width="3"/><line x1="230" y1="190" x2="360" y2="190" stroke="#FAF6EE" stroke-width="3"/><line x1="360" y1="110" x2="360" y2="190" stroke="#FAF6EE" stroke-width="3"/><line x1="230" y1="330" x2="400" y2="330" stroke="#FAF6EE" stroke-width="3" stroke-dasharray="6 4"/><text x="295" y="155" fill="#FAF6EE" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">BAÑO</text><text x="380" y="155" fill="#F5B076" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">PASO</text><text x="315" y="265" fill="#FAF6EE" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">COCINA COMEDOR</text><text x="315" y="360" fill="#F5B076" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">PORCH</text><text x="485" y="182" fill="#FAF6EE" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">DORMITORIO 1</text><text x="485" y="318" fill="#FAF6EE" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">DORMITORIO 2</text><text x="400" y="55" fill="#F5B076" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="3" text-anchor="middle">MODELO 1 • PLANTA NOVA HOUSE (ALERO 0,50)</text><text x="400" y="455" fill="#EDE4D4" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">2 Dormitorios • Baño • Cocina Comedor • Porch • Llave en Mano</text></svg>`);
 
         const planoFallback2 = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520"><rect width="800" height="520" fill="#2A1609"/><g stroke="#583115" stroke-width="1" opacity="0.45"><path d="M0 60H800M0 120H800M0 180H800M0 240H800M0 300H800M0 360H800M0 420H800M0 480H800"/><path d="M80 0V520M160 0V520M240 0V520M320 0V520M400 0V520M480 0V520M560 0V520M640 0V520M720 0V520"/></g><polygon points="150,210 400,120 650,210" fill="#D96B1E" fill-opacity="0.2" stroke="#F5B076" stroke-width="4"/><rect x="190" y="210" width="420" height="175" fill="#FAF6EE" fill-opacity="0.06" stroke="#FAF6EE" stroke-width="4"/><rect x="365" y="255" width="70" height="130" fill="none" stroke="#F5B076" stroke-width="3"/><rect x="235" y="260" width="85" height="65" fill="none" stroke="#FAF6EE" stroke-width="3"/><rect x="480" y="260" width="85" height="65" fill="none" stroke="#FAF6EE" stroke-width="3"/><line x1="120" y1="385" x2="680" y2="385" stroke="#D96B1E" stroke-width="3"/><text x="400" y="65" fill="#F5B076" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="3" text-anchor="middle">MODELO 2 • FACHADA TECHO DOS AGUAS</text><text x="400" y="450" fill="#EDE4D4" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Frente + Lateral Izquierdo + Lateral Derecho • 36,00 m² • 2 Dormitorios</text></svg>`);
@@ -1047,9 +1105,9 @@
                 delivery: "Llave en Mano",
                 desc: "Viviendas industrializadas MADERSOL llave en mano de concepto rústico moderno. Incluye planta de distribución y vistas de fachada en versiones de una y dos aguas, con terminaciones cerámicas en baño, cocina y pisos.",
                 images: [
-                    "img/planos/MODELO-1.png",
-                    "img/planos/MODELO-2.png",
-                    "img/planos/MODELO-3.png"
+                    "img/planos/modelo-1.png",
+                    "img/planos/modelo-2.png",
+                    "img/planos/modelo-3.png"
                 ],
                 fallbackImages: [
                     planoFallback1,
@@ -1061,17 +1119,17 @@
                     {
                         title: "Modelo 1 — Planta y Distribución",
                         subtitle: "2 dormitorios, baño, paso, cocina-comedor y porch • Alero 0,50 m",
-                        file: "img/planos/MODELO-1.png"
+                        file: "img/planos/modelo-1.png"
                     },
                     {
                         title: "Modelo 2 — Fachadas Techo de Dos Aguas",
                         subtitle: "Vistas de frente, lateral izquierdo y lateral derecho • 36,00 m²",
-                        file: "img/planos/MODELO-2.png"
+                        file: "img/planos/modelo-2.png"
                     },
                     {
                         title: "Modelo 3 — Fachadas Techo Una Sola Caída",
                         subtitle: "3 variantes de frente: estándar, mirador paño fijo 1,80×0,60 m y techo en porch",
-                        file: "img/planos/MODELO-3.png"
+                        file: "img/planos/modelo-3.png"
                     }
                 ]
             }
@@ -1140,6 +1198,11 @@
                         <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-msCream-50/95 backdrop-blur-md text-msWood font-extrabold text-[11px] uppercase tracking-wider border border-msCream-border pointer-events-none">
                             ${item.categoryLabel}
                         </span>
+
+                        <!-- Botón rápido Pantalla Completa en cada tarjeta -->
+                        <button onclick="openLightboxFromCard(${item.id}, event)" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-black/55 hover:bg-msOrange text-white flex items-center justify-center backdrop-blur-xs transition-all z-20 shadow-md" title="Ver en pantalla completa" aria-label="Ver ${item.title} en pantalla completa">
+                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                        </button>
 
                         <span class="absolute bottom-4 right-4 text-xs text-white bg-msWood-dark/90 px-2.5 py-1 rounded-md font-bold pointer-events-none">
                             ${item.area}
@@ -1310,7 +1373,7 @@
 
         function openModelModal(item) {
             currentModalItem = item;
-            currentModalImgIndex = 0;
+            currentModalImgIndex = cardCurrentIndices[item.id] || 0;
 
             const overlay = document.getElementById('modalOverlay');
             const box = document.getElementById('modalContainer');
@@ -1326,10 +1389,12 @@
             const nextBtn = document.getElementById('modalNextBtn');
             const badge = document.getElementById('modalPhotoBadge');
 
-            const firstPath = item.images[0];
-            const firstFallback = getSlideFallback(item, 0);
+            box.style.opacity = '1';
+            box.style.pointerEvents = '';
 
-            // Para planos usamos object-contain para no recortar medidas ni vistas
+            const startPath = item.images[currentModalImgIndex];
+            const startFallback = getSlideFallback(item, currentModalImgIndex);
+
             if (item.isPlanos) {
                 modalImg.classList.remove('object-cover');
                 modalImg.classList.add('object-contain');
@@ -1343,14 +1408,14 @@
             }
 
             modalImg.dataset.attempt = '0';
-            modalImg.onerror = () => handleCardOrModalImgError(modalImg, firstPath, firstFallback);
-            modalImg.src = firstPath;
+            modalImg.onerror = () => handleCardOrModalImgError(modalImg, startPath, startFallback);
+            modalImg.src = startPath;
 
             const hasMultiple = item.images && item.images.length > 1;
             prevBtn.classList.toggle('hidden', !hasMultiple);
             nextBtn.classList.toggle('hidden', !hasMultiple);
             badge.classList.toggle('hidden', !hasMultiple);
-            if (hasMultiple) document.getElementById('modalPhotoIndex').textContent = `1 / ${item.images.length}`;
+            if (hasMultiple) document.getElementById('modalPhotoIndex').textContent = `${currentModalImgIndex + 1} / ${item.images.length}`;
 
             document.getElementById('mTitle').textContent = item.title;
             document.getElementById('mTag').textContent = item.categoryLabel;
@@ -1361,7 +1426,6 @@
             document.getElementById('mDelivery').textContent = item.delivery;
             document.getElementById('mDesc').textContent = item.desc;
 
-            // Resetear bloques condicionales
             transportBox.classList.add('hidden');
             planosBox.classList.add('hidden');
             specsBox.classList.remove('hidden');
@@ -1379,7 +1443,6 @@
                 document.getElementById('mArea').textContent = item.area;
                 document.getElementById('mRoof').textContent = item.roof;
 
-                // Renderizar los 3 planos PDF con botones de ver y descargar
                 planosList.innerHTML = item.planosFiles.map((p, idx) => `
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-msCream-50 border border-msCream-border hover:border-msOrange transition-colors">
                         <div class="flex items-start gap-3">
@@ -1442,7 +1505,132 @@
             setTimeout(() => {
                 overlay.classList.add('hidden');
                 overlay.classList.remove('flex');
+                box.style.opacity = '1';
+                box.style.pointerEvents = '';
                 document.body.style.overflow = '';
+            }, 250);
+        }
+
+        // ==================== VISOR PANTALLA COMPLETA (LIGHTBOX) ====================
+        let isLightboxOpen = false;
+        let openedLightboxFromModal = false;
+        let currentLightboxItem = null;
+        let currentLightboxIndex = 0;
+
+        function openLightboxFromCard(itemId, e) {
+            if (e) e.stopPropagation();
+            const item = modelsData.find(m => m.id === itemId);
+            if (!item || !item.images || item.images.length === 0) return;
+            openedLightboxFromModal = false;
+            openLightbox(item, cardCurrentIndices[itemId] || 0);
+        }
+
+        function openLightboxFromModal(e) {
+            if (e) e.stopPropagation();
+            if (!currentModalItem || !currentModalItem.images || currentModalItem.images.length === 0) return;
+            openedLightboxFromModal = true;
+            const modalBox = document.getElementById('modalContainer');
+            if (modalBox) {
+                modalBox.style.opacity = '0';
+                modalBox.style.pointerEvents = 'none';
+            }
+            openLightbox(currentModalItem, currentModalImgIndex);
+        }
+
+        function openLightbox(item, index) {
+            currentLightboxItem = item;
+            currentLightboxIndex = index;
+            isLightboxOpen = true;
+
+            const lb = document.getElementById('lightboxOverlay');
+            const lbTitle = document.getElementById('lightboxTitle');
+            const lbPrev = document.getElementById('lightboxPrevBtn');
+            const lbNext = document.getElementById('lightboxNextBtn');
+            const hasMultiple = item.images.length > 1;
+
+            lbTitle.textContent = item.title;
+            lbPrev.classList.toggle('hidden', !hasMultiple);
+            lbNext.classList.toggle('hidden', !hasMultiple);
+
+            renderLightboxImage(false);
+
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            setTimeout(() => {
+                lb.classList.remove('opacity-0');
+                lb.classList.add('opacity-100');
+            }, 10);
+
+            safeLucideInit();
+        }
+
+        function renderLightboxImage(animate = true) {
+            if (!currentLightboxItem) return;
+            const lbImg = document.getElementById('lightboxImg');
+            const lbCounter = document.getElementById('lightboxCounter');
+            const path = currentLightboxItem.images[currentLightboxIndex];
+            const fallback = getSlideFallback(currentLightboxItem, currentLightboxIndex);
+
+            lbCounter.textContent = `${currentLightboxIndex + 1} / ${currentLightboxItem.images.length}`;
+
+            const applySrc = () => {
+                lbImg.dataset.attempt = '0';
+                lbImg.onerror = () => handleCardOrModalImgError(lbImg, path, fallback);
+                lbImg.src = path;
+                lbImg.style.opacity = '1';
+            };
+
+            if (animate) {
+                lbImg.style.opacity = '0.25';
+                setTimeout(applySrc, 140);
+            } else {
+                applySrc();
+            }
+        }
+
+        function prevLightboxPhoto(e) {
+            if (e) e.stopPropagation();
+            if (!currentLightboxItem || currentLightboxItem.images.length <= 1) return;
+            currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxItem.images.length) % currentLightboxItem.images.length;
+            renderLightboxImage(true);
+            if (openedLightboxFromModal && currentModalItem) {
+                currentModalImgIndex = currentLightboxIndex;
+                updateModalImage();
+            }
+        }
+
+        function nextLightboxPhoto(e) {
+            if (e) e.stopPropagation();
+            if (!currentLightboxItem || currentLightboxItem.images.length <= 1) return;
+            currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxItem.images.length;
+            renderLightboxImage(true);
+            if (openedLightboxFromModal && currentModalItem) {
+                currentModalImgIndex = currentLightboxIndex;
+                updateModalImage();
+            }
+        }
+
+        function closeLightbox() {
+            if (!isLightboxOpen) return;
+            isLightboxOpen = false;
+
+            const lb = document.getElementById('lightboxOverlay');
+            const modalBox = document.getElementById('modalContainer');
+
+            lb.classList.add('opacity-0');
+            lb.classList.remove('opacity-100');
+
+            setTimeout(() => {
+                lb.classList.remove('flex');
+                lb.classList.add('hidden');
+                if (openedLightboxFromModal && modalBox) {
+                    modalBox.style.opacity = '1';
+                    modalBox.style.pointerEvents = '';
+                } else {
+                    document.body.style.overflow = '';
+                }
             }, 250);
         }
 
@@ -1465,8 +1653,15 @@
             }
         }
 
+        // Controles de teclado
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModelModal();
+            if (isLightboxOpen) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') prevLightboxPhoto();
+                if (e.key === 'ArrowRight') nextLightboxPhoto();
+                return;
+            }
+            if (e.key === 'Escape' && currentModalItem) closeModelModal();
             if (currentModalItem) {
                 if (e.key === 'ArrowLeft') prevModalPhoto();
                 if (e.key === 'ArrowRight') nextModalPhoto();
@@ -1477,6 +1672,17 @@
             renderModels(modelsData);
             const yearEl = document.getElementById('yearSpan');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            const modalImgWrapper = document.getElementById('modalImgWrapper');
+            if (modalImgWrapper) {
+                attachSwipeListener(modalImgWrapper, () => nextModalPhoto(), () => prevModalPhoto());
+            }
+
+            const lbOverlay = document.getElementById('lightboxOverlay');
+            if (lbOverlay) {
+                attachSwipeListener(lbOverlay, () => nextLightboxPhoto(), () => prevLightboxPhoto());
+            }
+
             safeLucideInit();
         });
     </script>

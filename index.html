@@ -281,114 +281,139 @@
         </div>
     </section>
 
-   <!-- ==================== SECCIÓN: NOSOTROS ==================== -->
-    <section id="nosotros" class="relative overflow-hidden py-20 lg:py-28">
-
-        <!-- Imagen de fondo exclusiva de Nosotros -->
-         <img 
-             src="img/bg-nosotros/1.png" 
-             alt="Fondo Madersol Nosotros" 
-             loading="lazy"
-              class="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
-        />
-        <!-- Velo oscuro sutil para que el texto se lea bien sobre el neón -->
-        <div class="absolute inset-0 bg-[#1A0D04]/70 z-0 pointer-events-none"></div>
-
-        <!-- Tu contenido actual de Nosotros (asegurate de que tenga relative z-10) -->
-        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-        <!-- ...todo tu contenido actual de la sección Nosotros va acá... -->
-        </div>
-
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+   <!-- ==================== SECCIÓN 3: NOSOTROS ==================== -->
+    <section 
+        id="nosotros" 
+        class="relative overflow-hidden py-20 lg:py-28 border-y border-msCream-border/40"
+        style="background-image: linear-gradient(rgba(26, 13, 4, 0.72), rgba(26, 13, 4, 0.78)), url('img/bg-nosotros/1.png'); background-size: cover; background-position: center; background-repeat: no-repeat;"
+    >
+        <div class="relative max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12" style="z-index: 10;">
             
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Encabezado de Sección (texto claro sobre el fondo oscuro) -->
+            <div class="max-w-3xl mb-12 lg:mb-16">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-msOrange/20 border border-msOrange/40 text-xs font-extrabold uppercase tracking-widest text-msCream-50 mb-4">
+                    <i data-lucide="trees" class="w-3.5 h-3.5 text-msOrange"></i>
+                    Sobre Nosotros • Misiones
+                </span>
+                <h2 class="font-syne text-4xl sm:text-5xl lg:text-6xl font-bold text-msCream-50 leading-tight">
+                    Compromiso y Calidad <span class="text-msOrange">Madersol</span>
+                </h2>
+                <p class="text-msCream-100/90 text-base sm:text-lg mt-4 leading-relaxed max-w-2xl">
+                    Fabricamos casas y módulos prefabricados con madera de pino misionero seleccionada de primera calidad. Combinamos mano de obra especializada, herramientas de precisión y atención directa de fábrica para construir espacios sólidos, cálidos y duraderos.
+                </p>
+            </div>
+
+            <!-- Grilla Principal -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 
-                <!-- Columna Izquierda: Historia, Compromiso y Estadísticas -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-msCream-200 border border-msCream-border text-msOrange text-xs font-extrabold uppercase tracking-widest">
-                        <i data-lucide="award" class="w-4 h-4"></i>
-                        <span>Sobre Madersol</span>
-                    </div>
-
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-msWood-deep leading-tight">
-                        Compromiso, Calidad y Tradición Maderera desde Misiones
-                    </h2>
-
-                    <p class="text-msWood-dark/90 text-base sm:text-lg leading-relaxed">
-                        En <strong>MADERSOL</strong> nos dedicamos al diseño, fabricación y montaje de casas de madera, cabañas y módulos prefabricados utilizando <strong>Madera de Pino misionero seleccionada de primera calidad</strong>.
-                    </p>
-
-                    <p class="text-msWood-dark/80 text-sm sm:text-base leading-relaxed">
-                        Trabajamos directamente desde nuestra planta y carpintería sin intermediarios, combinando mano de obra especializada con herramientas de precisión para garantizar estructuras sólidas, cálidas y de rápida instalación en tu terreno. Además, contamos con <strong>flota de transporte propia</strong> para llevar tu proyecto de forma segura hasta su destino.
-                    </p>
-
-                    <!-- Métricas clave -->
-                    <div class="grid grid-cols-3 gap-4 pt-2">
-                        <div class="bg-msCream-200/80 rounded-2xl p-4 sm:p-5 border border-msCream-border text-center">
-                            <span class="block font-serif font-bold text-2xl sm:text-3xl text-msWood-dark">100%</span>
-                            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-msWood-light mt-1 block">Pino Misionero</span>
+                <!-- Columna Izquierda: Historia y Filosofía -->
+                <div class="lg:col-span-7 bg-msCream-50/95 backdrop-blur-sm border border-msCream-border rounded-3xl p-6 sm:p-8 lg:p-10 wood-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-msOrange">Producción Propia</span>
+                            <span class="text-xs font-bold text-msWood-light">Misiones, Argentina</span>
                         </div>
-                        <div class="bg-msCream-200/80 rounded-2xl p-4 sm:p-5 border border-msCream-border text-center">
-                            <span class="block font-serif font-bold text-2xl sm:text-3xl text-msOrange">Propia</span>
-                            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-msWood-light mt-1 block">Flota de Traslado</span>
-                        </div>
-                        <div class="bg-msCream-200/80 rounded-2xl p-4 sm:p-5 border border-msCream-border text-center">
-                            <span class="block font-serif font-bold text-2xl sm:text-3xl text-msWood-dark">Directo</span>
-                            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-msWood-light mt-1 block">De Fábrica</span>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Columna Derecha: Diferenciales y Beneficios -->
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="bg-msCream-200 rounded-3xl p-6 sm:p-8 border-2 border-msCream-border wood-shadow space-y-5">
-                        <h3 class="font-serif font-bold text-2xl text-msWood-deep border-b border-msCream-border pb-3">
-                            ¿Por qué elegirnos?
+                        <h3 class="font-syne font-bold text-2xl sm:text-3xl text-msWood-deep leading-tight">
+                            Tu hogar soñado, rápido y directo de fábrica
                         </h3>
 
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-msWood-dark text-msOrange flex items-center justify-center shrink-0 mt-0.5">
-                                <i data-lucide="trees" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm sm:text-base text-msWood-deep">Madera Seleccionada y Tratada</h4>
-                                <p class="text-xs sm:text-sm text-msWood-dark/80 mt-0.5">Pino estacionado, cepillado y calibrado para máxima resistencia estructural y durabilidad.</p>
-                            </div>
-                        </div>
+                        <p class="text-sm sm:text-base text-msWood-dark/85 mt-4 leading-relaxed">
+                            En <strong>MADERSOL</strong> acompañamos cada proyecto de principio a fin: desde la elección del modelo y los ajustes a medida, hasta la fabricación controlada en taller, el traslado con flota propia y el armado en tu terreno.
+                        </p>
+                        <p class="text-sm sm:text-base text-msWood-dark/85 mt-3 leading-relaxed">
+                            Trabajamos con madera de pino misionero cuidadosamente seleccionada para asegurar resistencia estructural, confort térmico y una excelente relación precio-calidad en toda la región.
+                        </p>
+                    </div>
 
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-msWood-dark text-msOrange flex items-center justify-center shrink-0 mt-0.5">
-                                <i data-lucide="ruler" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm sm:text-base text-msWood-deep">Modelos Estándar y a Medida</h4>
-                                <p class="text-xs sm:text-sm text-msWood-dark/80 mt-0.5">Adaptamos planos, ambientes, aberturas y galerías según las necesidades de tu terreno.</p>
-                            </div>
+                    <!-- 3 Métricas Clave -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-8 pt-6 border-t border-msCream-border text-center">
+                        <div class="bg-msCream-150 rounded-2xl py-3.5 px-2 border border-msCream-border">
+                            <span class="block font-syne font-bold text-xl sm:text-2xl text-msWood">100%</span>
+                            <span class="text-[10px] sm:text-xs uppercase font-bold text-msWood-light tracking-wide">Pino Misionero</span>
                         </div>
-
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-msWood-dark text-msOrange flex items-center justify-center shrink-0 mt-0.5">
-                                <i data-lucide="truck" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm sm:text-base text-msWood-deep">Logística y Armado en Terreno</h4>
-                                <p class="text-xs sm:text-sm text-msWood-dark/80 mt-0.5">Traslado propio y montaje rápido en toda la provincia de Misiones y la región.</p>
-                            </div>
+                        <div class="bg-msCream-150 rounded-2xl py-3.5 px-2 border border-msCream-border">
+                            <span class="block font-syne font-bold text-xl sm:text-2xl text-msOrange">Rápida</span>
+                            <span class="text-[10px] sm:text-xs uppercase font-bold text-msWood-light tracking-wide">Instalación</span>
                         </div>
-
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-msWood-dark text-msOrange flex items-center justify-center shrink-0 mt-0.5">
-                                <i data-lucide="handshake" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm sm:text-base text-msWood-deep">Atención Personalizada</h4>
-                                <p class="text-xs sm:text-sm text-msWood-dark/80 mt-0.5">Acompañamiento constante desde la primera consulta hasta la entrega final de tu casa.</p>
-                            </div>
+                        <div class="bg-msCream-150 rounded-2xl py-3.5 px-2 border border-msCream-border">
+                            <span class="block font-syne font-bold text-xl sm:text-2xl text-msWood">Directo</span>
+                            <span class="text-[10px] sm:text-xs uppercase font-bold text-msWood-light tracking-wide">De Fábrica</span>
                         </div>
                     </div>
                 </div>
 
+                <!-- Columna Derecha: Diferenciales -->
+                <div class="lg:col-span-5 flex flex-col gap-4 justify-between">
+                    
+                    <div class="bg-msCream-50/95 backdrop-blur-sm border border-msCream-border rounded-2xl p-5 wood-shadow flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-msOrange/15 text-msOrange flex items-center justify-center shrink-0">
+                            <i data-lucide="drafting-compass" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-syne font-bold text-xl text-msWood-deep leading-tight">Diseños a medida</h4>
+                            <p class="text-xs sm:text-sm text-msWood-dark/80 mt-1 leading-relaxed">
+                                Adaptamos casas, cabañas y módulos habitacionales según las dimensiones de tu terreno y tus necesidades.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-msCream-50/95 backdrop-blur-sm border border-msCream-border rounded-2xl p-5 wood-shadow flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-msOrange/15 text-msOrange flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-syne font-bold text-xl text-msWood-deep leading-tight">Solidez y durabilidad</h4>
+                            <p class="text-xs sm:text-sm text-msWood-dark/80 mt-1 leading-relaxed">
+                                Mano de obra especializada y madera seleccionada para garantizar una estructura firme y duradera.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-msCream-50/95 backdrop-blur-sm border border-msCream-border rounded-2xl p-5 wood-shadow flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-msOrange/15 text-msOrange flex items-center justify-center shrink-0">
+                            <i data-lucide="truck" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-syne font-bold text-xl text-msWood-deep leading-tight">Transporte propio y armado</h4>
+                            <p class="text-xs sm:text-sm text-msWood-dark/80 mt-1 leading-relaxed">
+                                Contamos con logística propia para envíos en Misiones y la región, con montaje rápido en el lugar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-msCream-50/95 backdrop-blur-sm border border-msCream-border rounded-2xl p-5 wood-shadow flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-msOrange/15 text-msOrange flex items-center justify-center shrink-0">
+                            <i data-lucide="handshake" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-syne font-bold text-xl text-msWood-deep leading-tight">Atención personalizada</h4>
+                            <p class="text-xs sm:text-sm text-msWood-dark/80 mt-1 leading-relaxed">
+                                Te asesoramos de forma directa por WhatsApp para cotizar tu proyecto sin intermediarios.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
             </div>
+
+            <!-- Botón CTA al pie de Nosotros -->
+            <div class="mt-10 flex flex-wrap items-center justify-between gap-4 bg-msWood-deep/85 backdrop-blur-md border border-white/15 rounded-2xl px-6 py-5">
+                <div>
+                    <p class="font-syne font-bold text-xl sm:text-2xl text-msCream-50">¿Querés conocer cómo trabajamos paso a paso?</p>
+                    <p class="text-xs sm:text-sm text-msCream-200/80">Mirá nuestro proceso constructivo o pedinos un presupuesto a medida.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="#proceso" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-msCream-50 font-bold text-xs sm:text-sm border border-white/20 transition-all">
+                        Ver el proceso
+                    </a>
+                    <a href="#contacto" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-msOrange hover:bg-msOrange-hover text-white font-bold text-xs sm:text-sm shadow-lg transition-all">
+                        <span>Solicitá tu cotización</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
         </div>
     </section>
 

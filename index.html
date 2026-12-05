@@ -234,34 +234,39 @@
         </div>
     </section>
 
-    <!-- ==================== SECCIÓN 2: MODELOS (CATÁLOGO TAL CUAL CON SUS 5 SECCIONES) ==================== -->
+    <!-- ==================== SECCIÓN 2: MODELOS ==================== -->
     <section 
-    id="modelos" 
-    class="relative py-16 lg:py-24"
-    style="background-image: linear-gradient(rgba(250, 246, 238, 0.35), rgba(250, 246, 238, 0.35)), url('img/bg-modelos/1.png'); background-size: cover; background-position: center; background-repeat: no-repeat;"<div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-            
-            <!-- Encabezado y Filtros de las 5 secciones -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b-2 border-msCream-border">
+        id="modelos" 
+        class="relative w-full"
+        style="padding-top: 7rem; padding-bottom: 5rem; background-image: linear-gradient(rgba(250, 246, 238, 0.35), rgba(250, 246, 238, 0.35)), url('img/bg-modelos/1.png'); background-size: cover; background-position: center; background-repeat: no-repeat;"
+    >
+        <!-- Contenedor centrado con márgenes laterales -->
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+
+            <!-- Encabezado y Filtros -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b-2 border-msCream-border">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-widest text-msOrange block mb-2">Catálogo Oficial</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-msWood-deep">
-                        Nuestros Modelos & Servicios
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-msOrange block mb-2">
+                        Catálogo Oficial
+                    </span>
+                    <h2 class="font-syne text-3xl sm:text-4xl lg:text-5xl font-bold text-msWood-deep">
+                        Nuestros Modelos &amp; Servicios
                     </h2>
                     <p class="text-msWood-dark/80 text-sm sm:text-base mt-2 max-w-xl">
                         Explorá nuestras casas prefabricadas, oficinas, transporte propio, cabañas de pino y lotes de madera estructural.
                     </p>
                 </div>
 
-                <!-- Filtros de Categorías -->
+                <!-- Barra de Filtros por Categoría -->
                 <div class="flex flex-wrap items-center gap-2.5" id="filterBar">
-                    <button onclick="applyFilter('todos', this)" class="filter-pill active-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-msWood-dark text-white transition-all wood-shadow">
+                    <button onclick="applyFilter('todos', this)" class="filter-pill active-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-msWood text-white transition-all wood-shadow">
                         Todos los Trabajos
                     </button>
                     <button onclick="applyFilter('casas', this)" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
                         Casas Prefabricadas
                     </button>
                     <button onclick="applyFilter('oficinas', this)" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
-                        Oficinas & Módulos
+                        Oficinas &amp; Módulos
                     </button>
                     <button onclick="applyFilter('transporte', this)" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
                         Transporte Propio
@@ -275,9 +280,20 @@
                 </div>
             </div>
 
-            <!-- Grilla de las 5 tarjetas del catálogo -->
+            <!-- Grilla de Tarjetas (inyectada automáticamente por JavaScript) -->
             <div id="gridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 mt-12">
-                <!-- Generado dinámicamente por JS -->
+                <!-- Inyectado vía JavaScript -->
+            </div>
+
+            <!-- Estado Vacío (si un filtro no encuentra resultados) -->
+            <div id="noResultsAlert" class="hidden text-center py-24 bg-msCream-300/60 backdrop-blur-xs rounded-3xl border-2 border-dashed border-msCream-border mt-10">
+                <i data-lucide="package-open" class="w-14 h-14 text-msWood-light mx-auto mb-4"></i>
+                <h4 class="font-syne font-bold text-msWood-deep text-2xl">
+                    No encontramos modelos en esta categoría
+                </h4>
+                <p class="text-sm text-msWood-dark mt-1">
+                    Podés consultarnos por WhatsApp por proyectos especiales a medida.
+                </p>
             </div>
 
         </div>

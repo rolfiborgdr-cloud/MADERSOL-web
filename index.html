@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MADERSOL | Casas de Madera y Cabañas • Misiones</title>
-        
+    
     <!-- Favicon SVG en pestaña: Logo Madersol -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D46820'/%3E%3Cpath d='M4 17 C8 12, 12 21, 16 16 C20 11, 24 20, 28 15 C26 23, 20 27, 16 27 C10 27, 5 22, 4 17 Z' fill='%23EDE4D4' opacity='0.9'/%3E%3Cpath d='M10 12 L14 12 L14 20 L10 20 Z' fill='%233A1E0B'/%3E%3C/svg%3E">
 
     <!-- Metaetiquetas Básicas & SEO -->
-    <meta name="description" content="Venta y armado de casas de madera, cabañas y módulos prefabricados de pino misionero de primera calidad. Envíos con transporte propio.">
+    <meta name="description" content="Venta y armado de casas de madera, cabañas, planos y módulos prefabricados de pino misionero de primera calidad. Envíos con transporte propio.">
     <meta name="author" content="MADERSOL">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#3A1E0B">
@@ -52,6 +52,7 @@
                     },
                     fontFamily: {
                         serif: ['"Cormorant Garamond"', 'serif'],
+                        syne: ['"Cormorant Garamond"', 'serif'],
                         script: ['"Caveat"', 'cursive'],
                         sans: ['Outfit', 'sans-serif']
                     }
@@ -65,14 +66,12 @@
             color: #241205;
         }
 
-        /* Vidrio cálido para barra de navegación */
         .nav-glass {
             background: rgba(250, 246, 238, 0.78);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
 
-        /* Sombra cálida */
         .wood-shadow {
             box-shadow: 0 12px 32px -10px rgba(36, 18, 5, 0.16);
         }
@@ -80,18 +79,17 @@
             box-shadow: 0 20px 44px -12px rgba(36, 18, 5, 0.25);
         }
 
-        /* Ocultar scrollbar en barras horizontales */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body id="top" class="font-sans antialiased selection:bg-msOrange selection:text-white">
 
-    <!-- ==================== NAVEGACIÓN SUPERIOR (ESTILO REFERENCIA) ==================== -->
+    <!-- ==================== NAVEGACIÓN SUPERIOR ==================== -->
     <header id="mainHeader" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 py-3">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
             
-            <!-- Mini Logo en scroll / mobile -->
+            <!-- Mini Logo -->
             <a href="#inicio" class="flex items-center gap-2.5 bg-msCream-50/90 backdrop-blur-md px-3.5 py-2 rounded-full border border-msCream-border/80 shadow-xs">
                 <svg class="h-7 w-auto" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M 12 10 L 40 10 L 64 62 L 88 10 L 112 10 L 112 90 L 86 90 L 86 42 L 64 90 L 44 90 L 44 42 L 40 90 L 12 90 Z" fill="#3A1E0B"/>
@@ -110,13 +108,12 @@
                 <a href="#contacto" class="nav-link text-xs font-bold tracking-widest uppercase text-msWood-dark/80 hover:text-msOrange pb-0.5 transition-colors">Contacto</a>
             </nav>
 
-            <!-- Botón "Solicitá tu cotización" (misma sección que contacto y presupuestos) -->
+            <!-- Botón CTA -->
             <div class="flex items-center gap-2.5">
                 <a href="#contacto" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-msWood-dark hover:bg-msWood text-msCream-50 font-bold text-xs tracking-wider uppercase transition-all shadow-md hover:scale-105">
                     <i data-lucide="home" class="w-4 h-4 text-msOrange"></i>
                     <span>Solicitá tu cotización</span>
                 </a>
-                <!-- Botón menú móvil -->
                 <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-full bg-msCream-50/90 border border-msCream-border text-msWood-dark" aria-label="Abrir menú">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
@@ -126,14 +123,14 @@
         <!-- Menú desplegable móvil -->
         <div id="mobileNavPanel" class="hidden md:hidden mx-4 mt-2 p-4 rounded-2xl bg-msCream-50/95 backdrop-blur-md border border-msCream-border shadow-xl space-y-2">
             <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-msWood-dark hover:bg-msCream-200">Inicio</a>
-            <a href="#modelos" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-msWood-dark hover:bg-msCream-200">Modelos</a>
+            <a href="#modelos" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-msWood-dark hover:bg-msCream-200">Modelos &amp; Planos</a>
             <a href="#nosotros" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-msWood-dark hover:bg-msCream-200">Nosotros</a>
             <a href="#proceso" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-msWood-dark hover:bg-msCream-200">Proceso</a>
             <a href="#contacto" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-msWood-dark hover:bg-msCream-200">Contacto y Presupuestos</a>
         </div>
     </header>
 
-    <!-- ==================== SECCIÓN 1: INICIO (HERO CON BG-PRINCIPAL - OPCIÓN A) ==================== -->
+    <!-- ==================== SECCIÓN 1: INICIO (OPCIÓN A) ==================== -->
     <section id="inicio" class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden pt-24 pb-8">
         
         <!-- Imagen de fondo cargada desde img/bg-principal -->
@@ -146,7 +143,7 @@
             onerror="handleSmartImageFallback(this, 'img/bg-principal/1', 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1800&q=85')"
         />
 
-        <!-- Sombra lateral oscura muy sutil para que el texto claro resalte sobre la madera sin tapar la foto -->
+        <!-- Sombra lateral oscura sutil para legibilidad -->
         <div class="absolute inset-0 bg-gradient-to-r from-[#1A0D04]/70 via-[#1A0D04]/35 to-transparent lg:w-4/5 z-0 pointer-events-none"></div>
         <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#241205]/90 via-[#241205]/50 to-transparent z-0 pointer-events-none"></div>
 
@@ -154,7 +151,7 @@
         <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16 my-auto py-8">
             <div class="max-w-2xl space-y-5">
                 
-                <!-- Logotipo Grande MADERSOL (M con sierra + punto naranja) -->
+                <!-- Logotipo Grande MADERSOL -->
                 <div class="inline-flex flex-col items-start select-none drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)]">
                     <svg class="w-40 sm:w-52 h-auto" viewBox="0 0 210 105" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M 10 8 L 42 8 L 68 64 L 94 8 L 120 8 L 120 96 L 92 96 L 92 44 L 68 96 L 46 96 L 46 44 L 42 96 L 10 96 Z" fill="#FAF6EE"/>
@@ -172,13 +169,13 @@
                     </span>
                 </div>
 
-                <!-- Título Principal (Opción A: más grande, crema marfil cálido + acento dorado y sombra profunda) -->
+                <!-- Título Principal -->
                 <h1 class="font-sans font-extrabold text-5xl sm:text-6xl lg:text-[4.4rem] text-[#FAF6EE] leading-[1.04] tracking-tight pt-1 drop-shadow-[0_4px_18px_rgba(20,10,2,0.85)]">
                     Casas de madera <br/>
                     <span class="text-[#F5B076]">y cabañas</span>
                 </h1>
 
-                <!-- Frase Manuscrita más grande y resaltada con subrayado naranja -->
+                <!-- Frase Manuscrita -->
                 <div class="relative inline-block pt-1 pb-2">
                     <p class="font-script font-bold text-4xl sm:text-5xl lg:text-[3.3rem] text-white leading-none -rotate-1 drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)]">
                         Construyendo tus mejores momentos
@@ -225,7 +222,6 @@
 
             </div>
 
-            <!-- Indicador central de scroll hacia abajo -->
             <div class="flex justify-center mt-4">
                 <a href="#modelos" aria-label="Bajar a modelos" class="w-9 h-9 rounded-full border border-white/60 flex items-center justify-center text-white hover:bg-msOrange hover:border-msOrange transition-colors animate-bounce">
                     <i data-lucide="arrow-down" class="w-4 h-4"></i>
@@ -234,10 +230,10 @@
         </div>
     </section>
 
-    <!-- ==================== SECCIÓN 2: MODELOS ==================== -->
+    <!-- ==================== SECCIÓN 2: MODELOS & SERVICIOS (INCLUYE PLANOS) ==================== -->
     <section 
         id="modelos" 
-        class="relative w-full"
+        class="relative w-full border-t border-msCream-border"
         style="padding-top: 7rem; padding-bottom: 5rem; background-image: linear-gradient(rgba(250, 246, 238, 0.35), rgba(250, 246, 238, 0.35)), url('img/bg-modelos/1.png'); background-size: cover; background-position: center; background-repeat: no-repeat;"
     >
         <!-- Contenedor centrado con márgenes laterales -->
@@ -253,13 +249,13 @@
                         Nuestros Modelos &amp; Servicios
                     </h2>
                     <p class="text-msWood-dark/80 text-sm sm:text-base mt-2 max-w-xl">
-                        Explorá nuestras casas prefabricadas, oficinas, transporte propio, cabañas de pino y lotes de madera estructural.
+                        Explorá nuestras casas prefabricadas, oficinas, transporte propio, cabañas de pino, lotes de madera estructural y planos técnicos.
                     </p>
                 </div>
 
                 <!-- Barra de Filtros por Categoría -->
                 <div class="flex flex-wrap items-center gap-2.5" id="filterBar">
-                    <button onclick="applyFilter('todos', this)" class="filter-pill active-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-msWood text-white transition-all wood-shadow">
+                    <button onclick="applyFilter('todos', this)" class="filter-pill active-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-msWood-dark text-white transition-all wood-shadow">
                         Todos los Trabajos
                     </button>
                     <button onclick="applyFilter('casas', this)" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
@@ -277,15 +273,19 @@
                     <button onclick="applyFilter('lote-madera', this)" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
                         Lote de Madera Estructural
                     </button>
+                    <button onclick="applyFilter('planos', this)" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all inline-flex items-center gap-1.5">
+                        <i data-lucide="compass" class="w-3.5 h-3.5 text-msOrange"></i>
+                        <span>Planos</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- Grilla de Tarjetas (inyectada automáticamente por JavaScript) -->
+            <!-- Grilla de Tarjetas (6 secciones: 5 originales + Planos) -->
             <div id="gridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 mt-12">
                 <!-- Inyectado vía JavaScript -->
             </div>
 
-            <!-- Estado Vacío (si un filtro no encuentra resultados) -->
+            <!-- Estado Vacío -->
             <div id="noResultsAlert" class="hidden text-center py-24 bg-msCream-300/60 backdrop-blur-xs rounded-3xl border-2 border-dashed border-msCream-border mt-10">
                 <i data-lucide="package-open" class="w-14 h-14 text-msWood-light mx-auto mb-4"></i>
                 <h4 class="font-syne font-bold text-msWood-deep text-2xl">
@@ -299,7 +299,7 @@
         </div>
     </section>
 
-   <!-- ==================== SECCIÓN 3: NOSOTROS ==================== -->
+    <!-- ==================== SECCIÓN 3: NOSOTROS ==================== -->
     <section 
         id="nosotros" 
         class="relative overflow-hidden py-20 lg:py-28 border-y border-msCream-border/40"
@@ -307,7 +307,7 @@
     >
         <div class="relative max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12" style="z-index: 10;">
             
-            <!-- Encabezado de Sección (texto claro sobre el fondo oscuro) -->
+            <!-- Encabezado de Sección -->
             <div class="max-w-3xl mb-12 lg:mb-16">
                 <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-msOrange/20 border border-msOrange/40 text-xs font-extrabold uppercase tracking-widest text-msCream-50 mb-4">
                     <i data-lucide="trees" class="w-3.5 h-3.5 text-msOrange"></i>
@@ -438,13 +438,10 @@
     <!-- ==================== SECCIÓN 4: PROCESO (DESLIZANTE INTERACTIVO POR SCROLL) ==================== -->
     <section id="proceso" class="relative bg-msWood-deep text-white border-t border-msCream-border">
         
-        <!-- Contenedor alto (400vh) para permitir el deslizamiento fluido de las 4 etapas -->
         <div id="procesoScrollTrack" class="relative h-[380vh]">
             
-            <!-- Escenario Fijo (Sticky) que ocupa toda la pantalla mientras se hace scroll -->
             <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
                 
-                <!-- 4 Imágenes de fondo superpuestas (se activan progresivamente al bajar) -->
                 <img 
                     id="procImg0"
                     src="img/proceso/1.jpg" 
@@ -474,22 +471,18 @@
                     onerror="handleSmartImageFallback(this, 'img/proceso/4', 'https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1600&q=80')"
                 />
 
-                <!-- Capa oscura para contraste perfecto de tipografía -->
                 <div class="absolute inset-0 bg-gradient-to-b from-[#241205]/75 via-[#241205]/55 to-[#241205]/85 pointer-events-none"></div>
 
-                <!-- Contenido Central Interactivo -->
                 <div class="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center">
                     
                     <span class="px-4 py-1.5 rounded-full bg-msOrange/90 text-white text-xs font-extrabold uppercase tracking-[0.2em] mb-6 shadow-lg">
                         Nuestro Proceso Paso a Paso
                     </span>
 
-                    <!-- Contenedor de Frases Dinámicas -->
                     <div class="relative h-44 sm:h-52 w-full flex items-center justify-center">
                         
-                        <!-- Paso 1 -->
                         <div id="procText0" class="proc-step-text absolute inset-0 flex flex-col items-center justify-center transition-all duration-500 opacity-100 translate-y-0">
-                            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-msCream-200 mb-2">01 • Base & Cimientos</span>
+                            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-msCream-200 mb-2">01 • Base &amp; Cimientos</span>
                             <h3 class="font-serif font-bold text-5xl sm:text-7xl lg:text-8xl text-white tracking-tight drop-shadow-md">
                                 Imaginamos
                             </h3>
@@ -498,9 +491,8 @@
                             </p>
                         </div>
 
-                        <!-- Paso 2 -->
                         <div id="procText1" class="proc-step-text absolute inset-0 flex flex-col items-center justify-center transition-all duration-500 opacity-0 translate-y-6 pointer-events-none">
-                            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-msCream-200 mb-2">02 • Estructura & Paredes</span>
+                            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-msCream-200 mb-2">02 • Estructura &amp; Paredes</span>
                             <h3 class="font-serif font-bold text-5xl sm:text-7xl lg:text-8xl text-white tracking-tight drop-shadow-md">
                                 Diseñamos
                             </h3>
@@ -509,9 +501,8 @@
                             </p>
                         </div>
 
-                        <!-- Paso 3 -->
                         <div id="procText2" class="proc-step-text absolute inset-0 flex flex-col items-center justify-center transition-all duration-500 opacity-0 translate-y-6 pointer-events-none">
-                            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-msCream-200 mb-2">03 • Cubierta & Terminaciones</span>
+                            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-msCream-200 mb-2">03 • Cubierta &amp; Terminaciones</span>
                             <h3 class="font-serif font-bold text-5xl sm:text-7xl lg:text-8xl text-white tracking-tight drop-shadow-md">
                                 Fabricamos
                             </h3>
@@ -520,7 +511,6 @@
                             </p>
                         </div>
 
-                        <!-- Paso 4 -->
                         <div id="procText3" class="proc-step-text absolute inset-0 flex flex-col items-center justify-center transition-all duration-500 opacity-0 translate-y-6 pointer-events-none">
                             <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-msCream-200 mb-2">04 • Entrega Final en Terreno</span>
                             <h3 class="font-serif font-bold text-5xl sm:text-7xl lg:text-8xl text-white tracking-tight drop-shadow-md">
@@ -533,7 +523,6 @@
 
                     </div>
 
-                    <!-- Barra de Progreso y Botones de Salto Directo -->
                     <div class="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-black/40 backdrop-blur-md p-2 rounded-full border border-white/15">
                         <button onclick="jumpToProcessStep(0)" class="proc-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-msOrange text-white">1. Imaginamos</button>
                         <button onclick="jumpToProcessStep(1)" class="proc-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all text-white/75 hover:text-white">2. Diseñamos</button>
@@ -550,12 +539,12 @@
         </div>
     </section>
 
-    <!-- ==================== SECCIÓN 5: CONTACTO Y PRESUPUESTOS (UNIFICADA CON SOLICITÁ TU COTIZACIÓN) ==================== -->
+    <!-- ==================== SECCIÓN 5: CONTACTO Y PRESUPUESTOS ==================== -->
     <section id="contacto" class="py-20 lg:py-28 bg-msCream-150 border-t border-msCream-border">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
             
             <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-msOrange block mb-2">Contacto & Presupuestos</span>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-msOrange block mb-2">Contacto &amp; Presupuestos</span>
                 <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-msWood-deep">
                     Solicitá tu Cotización
                 </h2>
@@ -566,10 +555,9 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 
-                <!-- Columna Izquierda: Toda la información de contacto de Madersol -->
+                <!-- Columna Izquierda: Canales Oficiales -->
                 <div class="lg:col-span-5 space-y-5">
                     
-                    <!-- Tarjeta WhatsApp Directo -->
                     <div class="bg-gradient-to-br from-[#E2F5E5] to-[#D0EFD5] border-2 border-[#A6DFB1] rounded-3xl p-6 wood-shadow">
                         <div class="flex items-start gap-4">
                             <div class="w-12 h-12 rounded-2xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-sm">
@@ -578,7 +566,7 @@
                             <div>
                                 <h3 class="text-lg font-extrabold text-[#0D5B23]">WhatsApp Directo</h3>
                                 <p class="text-xs sm:text-sm text-[#1B6F33] mt-1 leading-relaxed">
-                                    Atención comercial inmediata para consultas sobre medidas, modelos, traslados y formas de pago.
+                                    Atención comercial inmediata para consultas sobre medidas, planos, modelos, traslados y formas de pago.
                                 </p>
                                 <a href="https://wa.me/5493764378882?text=Hola%20Madersol,%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20para%20una%20casa%20o%20caba%C3%B1a" 
                                    target="_blank" 
@@ -591,7 +579,6 @@
                         </div>
                     </div>
 
-                    <!-- Datos de Contacto -->
                     <div class="bg-msCream-50 rounded-3xl p-6 border border-msCream-border wood-shadow space-y-4">
                         <h4 class="text-xs font-black uppercase tracking-wider text-msWood-light">Canales Oficiales</h4>
 
@@ -631,7 +618,7 @@
 
                 </div>
 
-                <!-- Columna Derecha: Formulario de Presupuesto Directo -->
+                <!-- Columna Derecha: Formulario de Presupuesto -->
                 <div class="lg:col-span-7">
                     <div class="bg-msCream-50 rounded-3xl p-6 sm:p-10 border-2 border-msCream-border wood-shadow">
                         <div class="flex items-center gap-3 mb-6 pb-4 border-b border-msCream-border">
@@ -661,8 +648,9 @@
                                     <label class="block text-xs font-bold text-msWood-deep mb-1.5">Modelo o Servicio de Interés</label>
                                     <select id="formType" class="w-full bg-white border border-msCream-border rounded-xl px-4 py-3 text-sm text-msWood-deep focus:outline-none focus:border-msOrange">
                                         <option value="Casas Prefabricadas">Casas Prefabricadas</option>
+                                        <option value="Planos - Modelo Nova House (36 m²)">Planos • Modelo Nova House (36 m²)</option>
                                         <option value="Cabañas de Pino">Cabañas de Pino</option>
-                                        <option value="Oficinas & Módulos">Oficinas & Módulos Habitacionales</option>
+                                        <option value="Oficinas & Módulos">Oficinas &amp; Módulos Habitacionales</option>
                                         <option value="Transporte Propio">Transporte Propio / Traslado</option>
                                         <option value="Lote de Madera Estructural">Lote de Madera Estructural</option>
                                         <option value="Diseño a Medida">Proyecto / Diseño a Medida</option>
@@ -731,11 +719,11 @@
         <span class="hidden sm:inline font-extrabold text-xs uppercase tracking-wider">WhatsApp</span>
     </a>
 
-    <!-- ==================== MODAL DE FICHA DE MODELO Y COTIZADOR DE TRANSPORTE ==================== -->
+    <!-- ==================== MODAL DE FICHA DE MODELO, TRANSPORTE Y PLANOS ==================== -->
     <div id="modalOverlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300" onclick="closeModelModal()">
         <div id="modalContainer" class="bg-msCream-150 border-2 border-msCream-border rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
             
-            <div class="relative h-64 sm:h-80 w-full overflow-hidden bg-msWood shrink-0 select-none">
+            <div id="modalImgWrapper" class="relative h-64 sm:h-80 w-full overflow-hidden bg-msWood shrink-0 select-none">
                 <img id="mImg" src="" alt="Modelo Madersol" class="w-full h-full object-cover transition-opacity duration-300">
                 
                 <button onclick="closeModelModal()" class="absolute top-4 right-4 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white transition-colors z-20" aria-label="Cerrar modal">
@@ -744,10 +732,10 @@
 
                 <span id="mTag" class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-lg bg-msWood-dark/90 text-white font-bold text-xs uppercase tracking-wider border border-msCream-border z-20"></span>
 
-                <button id="modalPrevBtn" onclick="prevModalPhoto(event)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all z-20">
+                <button id="modalPrevBtn" onclick="prevModalPhoto(event)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all z-20" aria-label="Imagen anterior">
                     <i data-lucide="chevron-left" class="w-6 h-6"></i>
                 </button>
-                <button id="modalNextBtn" onclick="nextModalPhoto(event)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all z-20">
+                <button id="modalNextBtn" onclick="nextModalPhoto(event)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all z-20" aria-label="Imagen siguiente">
                     <i data-lucide="chevron-right" class="w-6 h-6"></i>
                 </button>
 
@@ -758,17 +746,18 @@
             </div>
 
             <div class="p-6 sm:p-8 overflow-y-auto">
-                <div class="flex items-center justify-between text-xs text-msWood-dark mb-2">
+                <div class="flex items-center justify-between gap-2 text-xs text-msWood-dark mb-2">
                     <span id="mDims" class="font-bold text-msWood-deep flex items-center gap-1.5 text-sm"></span>
-                    <span id="mDelivery" class="bg-msCream-300 px-3 py-1 rounded-lg text-msWood-deep font-bold border border-msCream-border"></span>
+                    <span id="mDelivery" class="bg-msCream-300 px-3 py-1 rounded-lg text-msWood-deep font-bold border border-msCream-border shrink-0"></span>
                 </div>
 
                 <h3 id="mTitle" class="font-serif font-bold text-3xl sm:text-4xl text-msWood-deep mb-2.5"></h3>
                 <p id="mDesc" class="text-msWood-dark text-sm sm:text-base leading-relaxed mb-5"></p>
 
+                <!-- Especificaciones Técnicas -->
                 <div id="mSpecsBox" class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-msCream-300 border border-msCream-border text-xs mb-5">
                     <div>
-                        <span class="block text-msWood-light font-bold mb-0.5">Material Base</span>
+                        <span class="block text-msWood-light font-bold mb-0.5">Material / Terminación</span>
                         <span id="mWoodType" class="font-extrabold text-msWood-deep text-sm"></span>
                     </div>
                     <div>
@@ -776,9 +765,28 @@
                         <span id="mArea" class="font-extrabold text-msWood-deep text-sm"></span>
                     </div>
                     <div class="col-span-2 sm:col-span-1">
-                        <span class="block text-msWood-light font-bold mb-0.5">Estructura & Techo</span>
+                        <span class="block text-msWood-light font-bold mb-0.5">Estructura &amp; Techo</span>
                         <span id="mRoof" class="font-extrabold text-msOrange text-sm"></span>
                     </div>
+                </div>
+
+                <!-- Lista de los 3 Planos PDF (solo visible cuando se abre la tarjeta Planos) -->
+                <div id="planosFilesBox" class="hidden mb-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-black uppercase tracking-wider text-msWood-deep flex items-center gap-2">
+                            <i data-lucide="file-text" class="w-4 h-4 text-msOrange"></i>
+                            Planos Técnicos Disponibles (PDF)
+                        </span>
+                        <span class="text-[11px] font-semibold text-msWood-light">Modelo Nova House • Estándar</span>
+                    </div>
+
+                    <div id="planosListContainer" class="space-y-2.5">
+                        <!-- Inyectado dinámicamente -->
+                    </div>
+
+                    <p class="text-[11px] text-msWood-dark/75 pt-1">
+                        Diseño técnico: <strong>Majo Zarratea</strong> (M. M. de Obras • Apóstoles, Misiones). Sistema modular con potencial para ampliaciones, agregados o reducción de ambientes.
+                    </p>
                 </div>
 
                 <!-- Cotizador de envío para Transporte Propio -->
@@ -811,17 +819,22 @@
 
     <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
     <script>
-        // Detector automático de extensiones de imagen (.jpg, .jfif, .png, .webp)
+        // Detector automático de extensiones (.webp, .jpg, .jfif, .jpeg, .png)
         function handleSmartImageFallback(imgEl, basePath, finalFallback) {
-            const exts = ['.jpg', '.jfif', '.jpeg', '.png', '.webp', '.JPG', '.JFIF'];
-            let attempt = parseInt(imgEl.dataset.attempt || '0', 10) + 1;
-            imgEl.dataset.attempt = attempt;
+            const exts = ['.webp', '.jpg', '.jfif', '.jpeg', '.png', '.JPG', '.JFIF'];
+            let attempt = parseInt(imgEl.dataset.attempt || '0', 10);
             if (attempt < exts.length) {
+                imgEl.dataset.attempt = attempt + 1;
                 imgEl.src = basePath + exts[attempt];
             } else {
                 imgEl.onerror = null;
                 imgEl.src = finalFallback;
             }
+        }
+
+        function handleCardOrModalImgError(imgEl, fullPath, finalFallback) {
+            const basePath = fullPath.replace(/\.[^/.]+$/, '');
+            handleSmartImageFallback(imgEl, basePath, finalFallback);
         }
 
         // Menú móvil
@@ -882,7 +895,6 @@
         }
 
         function handleScrollEffects() {
-            // 1. Actualizar progreso en sección Proceso
             const track = document.getElementById('procesoScrollTrack');
             if (track) {
                 const rect = track.getBoundingClientRect();
@@ -895,7 +907,6 @@
                 }
             }
 
-            // 2. Resaltar enlace activo en barra superior
             const sections = ['inicio', 'modelos', 'nosotros', 'proceso', 'contacto'];
             const navLinks = document.querySelectorAll('.nav-link');
             let currentSection = 'inicio';
@@ -921,7 +932,15 @@
 
         window.addEventListener('scroll', handleScrollEffects, { passive: true });
 
-        // ==================== CATÁLOGO DE MODELOS (TAL CUAL ESTABA) ====================
+        // ==================== ILUSTRACIONES TÉCNICAS DE RESPALDO PARA LOS 3 PLANOS ====================
+        // Se muestran automáticamente si todavía no exportaste los PDFs a imagen JPG/PNG
+        const planoFallback1 = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520"><rect width="800" height="520" fill="#2A1609"/><g stroke="#583115" stroke-width="1" opacity="0.45"><path d="M0 60H800M0 120H800M0 180H800M0 240H800M0 300H800M0 360H800M0 420H800M0 480H800"/><path d="M80 0V520M160 0V520M240 0V520M320 0V520M400 0V520M480 0V520M560 0V520M640 0V520M720 0V520"/></g><rect x="210" y="90" width="380" height="310" fill="#FAF6EE" fill-opacity="0.06" stroke="#D96B1E" stroke-width="2" stroke-dasharray="8 5"/><rect x="230" y="110" width="340" height="270" fill="none" stroke="#FAF6EE" stroke-width="4"/><line x1="400" y1="110" x2="400" y2="380" stroke="#FAF6EE" stroke-width="3"/><line x1="400" y1="245" x2="570" y2="245" stroke="#FAF6EE" stroke-width="3"/><line x1="230" y1="190" x2="360" y2="190" stroke="#FAF6EE" stroke-width="3"/><line x1="360" y1="110" x2="360" y2="190" stroke="#FAF6EE" stroke-width="3"/><line x1="230" y1="330" x2="400" y2="330" stroke="#FAF6EE" stroke-width="3" stroke-dasharray="6 4"/><text x="295" y="155" fill="#FAF6EE" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">BAÑO</text><text x="380" y="155" fill="#F5B076" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">PASO</text><text x="315" y="265" fill="#FAF6EE" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">COCINA COMEDOR</text><text x="315" y="360" fill="#F5B076" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">PORCH</text><text x="485" y="182" fill="#FAF6EE" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">DORMITORIO 1</text><text x="485" y="318" fill="#FAF6EE" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">DORMITORIO 2</text><text x="400" y="55" fill="#F5B076" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="3" text-anchor="middle">MODELO 1 • PLANTA NOVA HOUSE (ALERO 0,50)</text><text x="400" y="455" fill="#EDE4D4" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">2 Dormitorios • Baño • Cocina Comedor • Porch • Llave en Mano</text></svg>`);
+
+        const planoFallback2 = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520"><rect width="800" height="520" fill="#2A1609"/><g stroke="#583115" stroke-width="1" opacity="0.45"><path d="M0 60H800M0 120H800M0 180H800M0 240H800M0 300H800M0 360H800M0 420H800M0 480H800"/><path d="M80 0V520M160 0V520M240 0V520M320 0V520M400 0V520M480 0V520M560 0V520M640 0V520M720 0V520"/></g><polygon points="150,210 400,120 650,210" fill="#D96B1E" fill-opacity="0.2" stroke="#F5B076" stroke-width="4"/><rect x="190" y="210" width="420" height="175" fill="#FAF6EE" fill-opacity="0.06" stroke="#FAF6EE" stroke-width="4"/><rect x="365" y="255" width="70" height="130" fill="none" stroke="#F5B076" stroke-width="3"/><rect x="235" y="260" width="85" height="65" fill="none" stroke="#FAF6EE" stroke-width="3"/><rect x="480" y="260" width="85" height="65" fill="none" stroke="#FAF6EE" stroke-width="3"/><line x1="120" y1="385" x2="680" y2="385" stroke="#D96B1E" stroke-width="3"/><text x="400" y="65" fill="#F5B076" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="3" text-anchor="middle">MODELO 2 • FACHADA TECHO DOS AGUAS</text><text x="400" y="450" fill="#EDE4D4" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Frente + Lateral Izquierdo + Lateral Derecho • 36,00 m² • 2 Dormitorios</text></svg>`);
+
+        const planoFallback3 = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520"><rect width="800" height="520" fill="#2A1609"/><g stroke="#583115" stroke-width="1" opacity="0.45"><path d="M0 60H800M0 120H800M0 180H800M0 240H800M0 300H800M0 360H800M0 420H800M0 480H800"/><path d="M80 0V520M160 0V520M240 0V520M320 0V520M400 0V520M480 0V520M560 0V520M640 0V520M720 0V520"/></g><polygon points="170,155 630,210 630,225 170,170" fill="#D96B1E" fill-opacity="0.25" stroke="#F5B076" stroke-width="4"/><rect x="195" y="175" width="410" height="210" fill="#FAF6EE" fill-opacity="0.06" stroke="#FAF6EE" stroke-width="4"/><rect x="235" y="195" width="160" height="36" fill="none" stroke="#F5B076" stroke-width="2.5"/><rect x="370" y="260" width="65" height="125" fill="none" stroke="#F5B076" stroke-width="3"/><rect x="240" y="265" width="85" height="65" fill="none" stroke="#FAF6EE" stroke-width="3"/><rect x="480" y="265" width="85" height="65" fill="none" stroke="#FAF6EE" stroke-width="3"/><line x1="120" y1="385" x2="680" y2="385" stroke="#D96B1E" stroke-width="3"/><text x="400" y="65" fill="#F5B076" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="3" text-anchor="middle">MODELO 3 • TECHO UNA SOLA CAÍDA (3 VARIANTES)</text><text x="400" y="450" fill="#EDE4D4" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Estándar • Con Mirador Paño Fijo 1,80 x 0,60 • Con Techo en Porch • 36,00 m²</text></svg>`);
+
+        // ==================== CATÁLOGO DE MODELOS (6 SECCIONES: 5 ORIGINALES + PLANOS) ====================
         const modelsData = [
             {
                 id: 1,
@@ -967,7 +986,7 @@
                 woodType: "Vehículos equipados",
                 roof: "Sujeción y traslado seguro",
                 delivery: "Misiones y toda la región",
-                desc: "Contamos con vehiculo propio para el traslado de Casas, oficinas, modulos, etc.",
+                desc: "Contamos con vehículo propio para el traslado de Casas, oficinas, módulos, etc.",
                 images: [
                     "img/transporte/transporte-1.jfif",
                     "img/transporte/transporte-2.jfif",
@@ -1014,14 +1033,63 @@
                     "img/lote-madera/lote-madera-3.jfif"
                 ],
                 fallbackImage: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: 6,
+                title: "Planos • Modelo Nova House",
+                category: "planos",
+                isPlanos: true,
+                categoryLabel: "Planos Técnicos",
+                dimensions: "2 Dormitorios • Baño • Cocina Comedor • Porch",
+                area: "36,00 m²",
+                woodType: "Paneles industrializados + cerámico",
+                roof: "Techo 1 o 2 aguas (opcional)",
+                delivery: "Llave en Mano",
+                desc: "Viviendas industrializadas MADERSOL llave en mano de concepto rústico moderno. Incluye planta de distribución y vistas de fachada en versiones de una y dos aguas, con terminaciones cerámicas en baño, cocina y pisos.",
+                images: [
+                    "img/planos/modelo-1.jpg",
+                    "img/planos/modelo-2.jpg",
+                    "img/planos/modelo-3.jpg"
+                ],
+                fallbackImages: [
+                    planoFallback1,
+                    planoFallback2,
+                    planoFallback3
+                ],
+                fallbackImage: planoFallback1,
+                planosFiles: [
+                    {
+                        title: "Modelo 1 — Planta y Distribución",
+                        subtitle: "2 dormitorios, baño, paso, cocina-comedor y porch • Alero 0,50 m",
+                        file: "img/planos/modelo-1.pdf"
+                    },
+                    {
+                        title: "Modelo 2 — Fachadas Techo de Dos Aguas",
+                        subtitle: "Vistas de frente, lateral izquierdo y lateral derecho • 36,00 m²",
+                        file: "img/planos/modelo-2.pdf"
+                    },
+                    {
+                        title: "Modelo 3 — Fachadas Techo Una Sola Caída",
+                        subtitle: "3 variantes de frente: estándar, mirador paño fijo 1,80×0,60 m y techo en porch",
+                        file: "img/planos/modelo-3.pdf"
+                    }
+                ]
             }
         ];
 
         let activeCardIntervals = {};
         let cardCurrentIndices = {};
 
+        function getSlideFallback(item, idx) {
+            if (item.fallbackImages && item.fallbackImages[idx]) {
+                return item.fallbackImages[idx];
+            }
+            return item.fallbackImage;
+        }
+
         function renderModels(list) {
             const container = document.getElementById('gridContainer');
+            const alertBox = document.getElementById('noResultsAlert');
             if (!container) return;
 
             Object.values(activeCardIntervals).forEach(clearInterval);
@@ -1029,17 +1097,26 @@
             cardCurrentIndices = {};
             container.innerHTML = '';
 
+            if (list.length === 0) {
+                if (alertBox) alertBox.classList.remove('hidden');
+                return;
+            }
+            if (alertBox) alertBox.classList.add('hidden');
+
             list.forEach(item => {
                 cardCurrentIndices[item.id] = 0;
                 const card = document.createElement('article');
                 card.className = "group bg-msCream-50 rounded-3xl overflow-hidden border-2 border-msCream-border hover:border-msWood transition-all duration-300 wood-shadow hover:wood-shadow-hover flex flex-col cursor-pointer";
                 card.onclick = () => openModelModal(item);
 
-                const fallbackUrl = item.fallbackImage;
-                const initialImg = (item.images && item.images.length > 0) ? item.images[0] : fallbackUrl;
+                const initialFallback = getSlideFallback(item, 0);
+                const initialImg = (item.images && item.images.length > 0) ? item.images[0] : initialFallback;
                 const cardImgId = `card-img-${item.id}`;
                 const cardBadgeId = `card-badge-${item.id}`;
                 const hasMultiple = item.images && item.images.length > 1;
+
+                const iconName = item.isTransport ? 'truck' : (item.isPlanos ? 'compass' : 'ruler');
+                const ctaLabel = item.isTransport ? 'Cotizar Traslado' : (item.isPlanos ? 'Ver 3 Planos PDF' : 'Ver Ficha');
 
                 const dotsHtml = hasMultiple ? `
                     <div id="card-dots-${item.id}" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-20 bg-black/50 backdrop-blur-xs px-2 py-1 rounded-full pointer-events-none">
@@ -1057,11 +1134,10 @@
                             alt="${item.title}" 
                             loading="lazy"
                             class="w-full h-full object-cover transition-opacity duration-300 group-hover:scale-105"
-                            onerror="this.onerror=null; this.src='${fallbackUrl}';"
                         />
                         <div class="absolute inset-0 bg-gradient-to-t from-msWood-deep/80 via-transparent to-transparent pointer-events-none"></div>
                         
-                        <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-msCream-50/90 backdrop-blur-md text-msWood font-extrabold text-[11px] uppercase tracking-wider border border-msCream-border pointer-events-none">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-msCream-50/95 backdrop-blur-md text-msWood font-extrabold text-[11px] uppercase tracking-wider border border-msCream-border pointer-events-none">
                             ${item.categoryLabel}
                         </span>
 
@@ -1081,7 +1157,7 @@
                             </button>
                         </div>
                         <span id="${cardBadgeId}" class="absolute bottom-4 left-4 text-[11px] text-white/95 bg-black/60 backdrop-blur-xs px-2.5 py-0.5 rounded-md flex items-center gap-1 font-bold z-10 pointer-events-none">
-                            <i data-lucide="camera" class="w-3.5 h-3.5 text-msOrange"></i> 1 / ${item.images.length}
+                            <i data-lucide="${item.isPlanos ? 'file-text' : 'camera'}" class="w-3.5 h-3.5 text-msOrange"></i> 1 / ${item.images.length}
                         </span>
                         ${dotsHtml}` : ''}
                     </div>
@@ -1089,7 +1165,7 @@
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center gap-2 text-xs text-msWood-light font-bold mb-2">
-                                <i data-lucide="${item.isTransport ? 'truck' : 'ruler'}" class="w-4 h-4 text-msOrange"></i>
+                                <i data-lucide="${iconName}" class="w-4 h-4 text-msOrange shrink-0"></i>
                                 <span>${item.dimensions}</span>
                             </div>
                             <h3 class="font-serif font-bold text-2xl text-msWood-deep group-hover:text-msOrange transition-colors leading-snug">
@@ -1100,15 +1176,20 @@
                             </p>
                         </div>
 
-                        <div class="mt-6 pt-4 border-t border-msCream-border flex items-center justify-between text-xs">
-                            <span class="text-msWood font-extrabold">${item.woodType}</span>
-                            <span class="text-msOrange font-extrabold flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
-                                ${item.isTransport ? 'Cotizar Traslado' : 'Ver Ficha'} <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <div class="mt-6 pt-4 border-t border-msCream-border flex items-center justify-between text-xs gap-2">
+                            <span class="text-msWood font-extrabold truncate">${item.woodType}</span>
+                            <span class="text-msOrange font-extrabold flex items-center gap-1.5 group-hover:translate-x-1 transition-transform shrink-0">
+                                ${ctaLabel} <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </span>
                         </div>
                     </div>
                 `;
                 container.appendChild(card);
+
+                const imgEl = document.getElementById(cardImgId);
+                if (imgEl) {
+                    imgEl.onerror = () => handleCardOrModalImgError(imgEl, initialImg, initialFallback);
+                }
 
                 if (hasMultiple) {
                     activeCardIntervals[item.id] = setInterval(() => {
@@ -1138,15 +1219,19 @@
             const dots = document.querySelectorAll(`.card-dot-${itemId}`);
 
             if (targetImg) {
+                const nextPath = item.images[idx];
+                const nextFallback = getSlideFallback(item, idx);
                 targetImg.style.opacity = '0.35';
                 setTimeout(() => {
-                    targetImg.src = item.images[idx];
+                    targetImg.dataset.attempt = '0';
+                    targetImg.onerror = () => handleCardOrModalImgError(targetImg, nextPath, nextFallback);
+                    targetImg.src = nextPath;
                     targetImg.style.opacity = '1';
                 }, 160);
             }
 
             if (badge) {
-                badge.innerHTML = `<i data-lucide="camera" class="w-3.5 h-3.5 text-msOrange"></i> ${idx + 1} / ${item.images.length}`;
+                badge.innerHTML = `<i data-lucide="${item.isPlanos ? 'file-text' : 'camera'}" class="w-3.5 h-3.5 text-msOrange"></i> ${idx + 1} / ${item.images.length}`;
                 safeLucideInit();
             }
 
@@ -1178,7 +1263,7 @@
             }
         }
 
-        // ==================== MODAL DE DETALLE Y TRANSPORTE ====================
+        // ==================== MODAL DE DETALLE, TRANSPORTE Y PLANOS ====================
         let currentModalItem = null;
         let currentModalImgIndex = 0;
 
@@ -1187,10 +1272,14 @@
             const modalImg = document.getElementById('mImg');
             const badgeText = document.getElementById('modalPhotoIndex');
             const total = currentModalItem.images ? currentModalItem.images.length : 1;
+            const nextPath = currentModalItem.images[currentModalImgIndex];
+            const nextFallback = getSlideFallback(currentModalItem, currentModalImgIndex);
 
             modalImg.style.opacity = '0.3';
             setTimeout(() => {
-                modalImg.src = currentModalItem.images[currentModalImgIndex];
+                modalImg.dataset.attempt = '0';
+                modalImg.onerror = () => handleCardOrModalImgError(modalImg, nextPath, nextFallback);
+                modalImg.src = nextPath;
                 modalImg.style.opacity = '1';
             }, 160);
 
@@ -1226,7 +1315,10 @@
             const overlay = document.getElementById('modalOverlay');
             const box = document.getElementById('modalContainer');
             const modalImg = document.getElementById('mImg');
+            const modalImgWrapper = document.getElementById('modalImgWrapper');
             const transportBox = document.getElementById('transportLocationBox');
+            const planosBox = document.getElementById('planosFilesBox');
+            const planosList = document.getElementById('planosListContainer');
             const specsBox = document.getElementById('mSpecsBox');
             const waBtn = document.getElementById('mWaBtn');
             const waBtnText = document.getElementById('mWaBtnText');
@@ -1234,8 +1326,25 @@
             const nextBtn = document.getElementById('modalNextBtn');
             const badge = document.getElementById('modalPhotoBadge');
 
-            modalImg.onerror = () => { modalImg.src = item.fallbackImage; };
-            modalImg.src = item.images[0];
+            const firstPath = item.images[0];
+            const firstFallback = getSlideFallback(item, 0);
+
+            // Para planos usamos object-contain para no recortar medidas ni vistas
+            if (item.isPlanos) {
+                modalImg.classList.remove('object-cover');
+                modalImg.classList.add('object-contain');
+                modalImgWrapper.classList.remove('bg-msWood');
+                modalImgWrapper.classList.add('bg-[#2A1609]');
+            } else {
+                modalImg.classList.remove('object-contain');
+                modalImg.classList.add('object-cover');
+                modalImgWrapper.classList.remove('bg-[#2A1609]');
+                modalImgWrapper.classList.add('bg-msWood');
+            }
+
+            modalImg.dataset.attempt = '0';
+            modalImg.onerror = () => handleCardOrModalImgError(modalImg, firstPath, firstFallback);
+            modalImg.src = firstPath;
 
             const hasMultiple = item.images && item.images.length > 1;
             prevBtn.classList.toggle('hidden', !hasMultiple);
@@ -1245,9 +1354,17 @@
 
             document.getElementById('mTitle').textContent = item.title;
             document.getElementById('mTag').textContent = item.categoryLabel;
-            document.getElementById('mDims').innerHTML = `<i data-lucide="${item.isTransport ? 'truck' : 'ruler'}" class="w-4 h-4 text-msOrange"></i> ${item.isTransport ? 'Servicio:' : 'Medidas:'} ${item.dimensions}`;
+
+            const iconName = item.isTransport ? 'truck' : (item.isPlanos ? 'compass' : 'ruler');
+            const dimLabel = item.isTransport ? 'Servicio:' : (item.isPlanos ? 'Distribución:' : 'Medidas:');
+            document.getElementById('mDims').innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 text-msOrange shrink-0"></i> ${dimLabel} ${item.dimensions}`;
             document.getElementById('mDelivery').textContent = item.delivery;
             document.getElementById('mDesc').textContent = item.desc;
+
+            // Resetear bloques condicionales
+            transportBox.classList.add('hidden');
+            planosBox.classList.add('hidden');
+            specsBox.classList.remove('hidden');
 
             if (item.isTransport) {
                 transportBox.classList.remove('hidden');
@@ -1256,9 +1373,40 @@
                 const addrInput = document.getElementById('transportAddressInput');
                 if (addrInput) addrInput.value = '';
                 updateTransportWhatsAppUrl();
+            } else if (item.isPlanos) {
+                planosBox.classList.remove('hidden');
+                document.getElementById('mWoodType').textContent = item.woodType;
+                document.getElementById('mArea').textContent = item.area;
+                document.getElementById('mRoof').textContent = item.roof;
+
+                // Renderizar los 3 planos PDF con botones de ver y descargar
+                planosList.innerHTML = item.planosFiles.map((p, idx) => `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-msCream-50 border border-msCream-border hover:border-msOrange transition-colors">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-msOrange/15 text-msOrange font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                0${idx + 1}
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm text-msWood-deep leading-snug">${p.title}</p>
+                                <p class="text-xs text-msWood-dark/80 mt-0.5">${p.subtitle}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <a href="${p.file}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-msWood-dark hover:bg-msWood text-white text-xs font-bold transition-colors">
+                                <i data-lucide="eye" class="w-3.5 h-3.5 text-msOrange"></i>
+                                <span>Ver PDF</span>
+                            </a>
+                            <a href="${p.file}" download class="inline-flex items-center justify-center p-2 rounded-xl bg-msCream-200 hover:bg-msCream-300 text-msWood-deep border border-msCream-border transition-colors" title="Descargar PDF" aria-label="Descargar ${p.title}">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                `).join('');
+
+                waBtnText.textContent = 'Cotizar Modelo Nova House por WhatsApp';
+                const textMsg = encodeURIComponent(`Hola Madersol, estuve viendo los planos del Modelo "Nova House" (36 m², 2 dormitorios) en su web y me gustaría recibir un presupuesto.`);
+                waBtn.href = `https://wa.me/5493764378882?text=${textMsg}`;
             } else {
-                transportBox.classList.add('hidden');
-                specsBox.classList.remove('hidden');
                 waBtnText.textContent = 'Consultar este modelo por WhatsApp';
                 document.getElementById('mWoodType').textContent = item.woodType;
                 document.getElementById('mArea').textContent = item.area;
@@ -1298,7 +1446,7 @@
             }, 250);
         }
 
-        // Formulario de cotización unificado en sección Contacto
+        // Formulario de cotización unificado
         function handleQuoteSubmit(e) {
             e.preventDefault();
             const name = document.getElementById('formName').value.trim();

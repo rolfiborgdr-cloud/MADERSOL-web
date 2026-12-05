@@ -133,65 +133,59 @@
         </div>
     </header>
 
-    <!-- ==================== SECCIÓN 1: INICIO (HERO CON BG-PRINCIPAL) ==================== -->
+    <!-- ==================== SECCIÓN 1: INICIO (HERO CON BG-PRINCIPAL - OPCIÓN A) ==================== -->
     <section id="inicio" class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden pt-24 pb-8">
         
         <!-- Imagen de fondo cargada desde img/bg-principal -->
         <img 
             id="heroBgImage"
-            src="img/bg-principal/1.png" 
+            src="img/bg-principal/1.jpg" 
             alt="Madersol Casas de madera y cabañas" 
             fetchpriority="high"
             class="absolute inset-0 w-full h-full object-cover object-center z-0"
             onerror="handleSmartImageFallback(this, 'img/bg-principal/1', 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1800&q=85')"
         />
 
-        <!-- Degradados suaves para garantizar legibilidad del logo, textos y barra inferior -->
-        <div class="absolute inset-0 bg-gradient-to-r from-[#FAF6EE]/92 via-[#FAF6EE]/60 to-transparent lg:w-3/4 z-0 pointer-events-none"></div>
+        <!-- Sombra lateral oscura muy sutil para que el texto claro resalte sobre la madera sin tapar la foto -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#1A0D04]/70 via-[#1A0D04]/35 to-transparent lg:w-4/5 z-0 pointer-events-none"></div>
         <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#241205]/90 via-[#241205]/50 to-transparent z-0 pointer-events-none"></div>
 
         <!-- Contenido Principal Izquierdo -->
         <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16 my-auto py-8">
-            <div class="max-w-xl space-y-4">
+            <div class="max-w-2xl space-y-5">
                 
                 <!-- Logotipo Grande MADERSOL (M con sierra + punto naranja) -->
-                <div class="inline-flex flex-col items-start select-none">
-                    <svg class="w-40 sm:w-52 h-auto drop-shadow-sm" viewBox="0 0 210 105" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M 10 8 L 42 8 L 68 64 L 94 8 L 120 8 L 120 96 L 92 96 L 92 44 L 68 96 L 46 96 L 46 44 L 42 96 L 10 96 Z" fill="#3A1E0B"/>
+                <div class="inline-flex flex-col items-start select-none drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)]">
+                    <svg class="w-40 sm:w-52 h-auto" viewBox="0 0 210 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 10 8 L 42 8 L 68 64 L 94 8 L 120 8 L 120 96 L 92 96 L 92 44 L 68 96 L 46 96 L 46 44 L 42 96 L 10 96 Z" fill="#FAF6EE"/>
                         <path d="M 120 8 L 150 8 
                                  C 143 15, 146 21, 152 26 
                                  C 143 32, 146 39, 153 45 
                                  C 143 51, 146 59, 153 65 
                                  C 142 71, 145 79, 153 85 
                                  C 144 90, 146 96, 150 96 
-                                 L 120 96 Z" fill="#3A1E0B"/>
+                                 L 120 96 Z" fill="#FAF6EE"/>
                         <circle cx="182" cy="52" r="16" fill="#D96B1E"/>
                     </svg>
-                    <span class="font-sans font-black text-3xl sm:text-4xl tracking-[0.14em] text-msOrange uppercase -mt-1 drop-shadow-xs">
+                    <span class="font-sans font-black text-3xl sm:text-4xl tracking-[0.14em] text-[#F59E56] uppercase -mt-1">
                         MADERSOL
                     </span>
                 </div>
 
-                <!-- Dentro de #inicio, debajo de tu logo MADERSOL y arriba de tu botón CTA -->
+                <!-- Título Principal (Opción A: más grande, crema marfil cálido + acento dorado y sombra profunda) -->
+                <h1 class="font-sans font-extrabold text-5xl sm:text-6xl lg:text-[4.4rem] text-[#FAF6EE] leading-[1.04] tracking-tight pt-1 drop-shadow-[0_4px_18px_rgba(20,10,2,0.85)]">
+                    Casas de madera <br/>
+                    <span class="text-[#F5B076]">y cabañas</span>
+                </h1>
 
-                <!-- Velo degradado suave a la izquierda para que resalte el texto marrón -->
-                <div class="absolute inset-0 bg-gradient-to-r from-[#EDE4D4]/90 via-[#EDE4D4]/55 to-transparent pointer-events-none"></div>
-
-                <!-- Bloque de textos de la Opción B -->
-                <div class="relative z-10 max-w-3xl space-y-5">
-    
-                    <h1 class="font-syne font-black text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] text-[#2B1406] leading-[1.05] tracking-tight drop-shadow-[0_2px_12px_rgba(250,246,238,0.95)]">
-                        Casas de madera <br>
-                        y cabañas
-                    </h1>
-
-                    <div class="inline-block pt-1">
-                         <p class="font-syne italic font-bold text-2xl sm:text-3xl md:text-4xl text-[#3A1E0B] tracking-wide drop-shadow-[0_1px_8px_rgba(250,246,238,0.95)]">
-                             Construyendo tus mejores momentos
-                         </p>
-                         <div class="h-1.5 w-full mt-2 rounded-full bg-gradient-to-r from-[#D46820] to-[#E8833A] shadow-sm"></div>
-                    </div>
-
+                <!-- Frase Manuscrita más grande y resaltada con subrayado naranja -->
+                <div class="relative inline-block pt-1 pb-2">
+                    <p class="font-script font-bold text-4xl sm:text-5xl lg:text-[3.3rem] text-white leading-none -rotate-1 drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)]">
+                        Construyendo tus mejores momentos
+                    </p>
+                    <svg class="w-full h-3.5 text-[#F59E56] mt-1.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]" viewBox="0 0 300 12" fill="none" preserveAspectRatio="none">
+                        <path d="M2 9 C80 2, 210 2, 298 8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
                 </div>
 
                 <!-- Botón CTA Principal -->
@@ -205,7 +199,7 @@
             </div>
         </div>
 
-        <!-- Barra Inferior de 4 Pilares + Flecha de Bajada (Igual al diseño) -->
+        <!-- Barra Inferior de 4 Pilares + Flecha de Bajada -->
         <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16 pt-6">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-center text-white border-t border-white/20 pt-5">
                 

@@ -281,8 +281,24 @@
         </div>
     </section>
 
-    <!-- ==================== SECCIÓN 3: NOSOTROS (TODA LA INFORMACIÓN EN UN MISMO LUGAR) ==================== -->
-    <section id="nosotros" class="py-20 lg:py-28 bg-msCream-50 border-t border-msCream-border">
+   <!-- ==================== SECCIÓN: NOSOTROS ==================== -->
+    <section id="nosotros" class="relative overflow-hidden py-20 lg:py-28">
+
+        <!-- Imagen de fondo exclusiva de Nosotros -->
+         <img 
+             src="img/bg-nosotros/1.png" 
+             alt="Fondo Madersol Nosotros" 
+             loading="lazy"
+              class="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
+        />
+        <!-- Velo oscuro sutil para que el texto se lea bien sobre el neón -->
+        <div class="absolute inset-0 bg-[#1A0D04]/70 z-0 pointer-events-none"></div>
+
+        <!-- Tu contenido actual de Nosotros (asegurate de que tenga relative z-10) -->
+        <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+        <!-- ...todo tu contenido actual de la sección Nosotros va acá... -->
+        </div>
+
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
             
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

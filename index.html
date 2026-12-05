@@ -3,473 +3,658 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MADERSOL | Casas & Módulos Prefabricados • Madera de Pino Misionero</title>
+    <title>MADERSOL | Casas de Madera y Cabañas • Misiones</title>
     
     <!-- Favicon SVG en pestaña: Logo Madersol -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D46820'/%3E%3Cpath d='M4 17 C8 12, 12 21, 16 16 C20 11, 24 20, 28 15 C26 23, 20 27, 16 27 C10 27, 5 22, 4 17 Z' fill='%23EDE4D4' opacity='0.9'/%3E%3Cpath d='M10 12 L14 12 L14 20 L10 20 Z' fill='%23583115'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D46820'/%3E%3Cpath d='M4 17 C8 12, 12 21, 16 16 C20 11, 24 20, 28 15 C26 23, 20 27, 16 27 C10 27, 5 22, 4 17 Z' fill='%23EDE4D4' opacity='0.9'/%3E%3Cpath d='M10 12 L14 12 L14 20 L10 20 Z' fill='%233A1E0B'/%3E%3C/svg%3E">
 
     <!-- Metaetiquetas Básicas & SEO -->
-    <meta name="description" content="Venta y armado de casas y módulos prefabricados de madera de pino misionero de primera calidad. Envíos con transporte propio en Misiones y la región.">
+    <meta name="description" content="Venta y armado de casas de madera, cabañas y módulos prefabricados de pino misionero de primera calidad. Envíos con transporte propio.">
     <meta name="author" content="MADERSOL">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#221105">
+    <meta name="theme-color" content="#3A1E0B">
 
-    <!-- Preload prioritario de imagen de portada (LCP) -->
-    <link rel="preload" as="image" href="img/publi/publi-1.webp" type="image/webp">
-
-    <!-- Open Graph (WhatsApp, Redes Sociales) -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="MADERSOL">
-    <meta property="og:url" content="https://madersol-web.vercel.app/">
-    <meta property="og:title" content="MADERSOL | Casas y Módulos Prefabricados">
-    <meta property="og:description" content="Tu hogar soñado, rápido y a tu alcance. Pino misionero de primera calidad, armado en terreno y transporte propio.">
-    <meta property="og:image" content="https://madersol-web.vercel.app/img/publi/publi-1.webp">
-    <meta property="og:image:secure_url" content="https://madersol-web.vercel.app/img/publi/publi-1.webp">
-    <meta property="og:image:type" content="image/webp">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-
-    <!-- Google Fonts con preconnect nativo y swap inmediato -->
+    <!-- Google Fonts: Caveat (manuscrita), Cormorant Garamond & Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./styles.css">
-
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Datos Estructurados Schema.org para Google (Empresa Local en Misiones) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "HomeAndConstructionBusiness",
-      "name": "MADERSOL",
-      "description": "Venta y armado de casas y módulos prefabricados de madera de pino misionero de primera calidad.",
-      "url": "https://madersol-web.vercel.app/",
-      "telephone": "+5493764378882",
-      "address": {
-        "@type": "PostalAddress",
-        "addressRegion": "Misiones",
-        "addressCountry": "AR"
-      },
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Misiones"
-      },
-      "priceRange": "$$",
-      "sameAs": [
-        "https://www.instagram.com/mader.sol/"
-      ]
-    }
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        msCream: {
+                            50: '#FAF6EE',
+                            100: '#F4EEE2',
+                            150: '#EDE4D4',
+                            200: '#E5DAC8',
+                            300: '#DCCEB8',
+                            400: '#CDBCA2',
+                            border: '#D2C2AA'
+                        },
+                        msWood: {
+                            deep: '#241205',
+                            dark: '#3A1E0B',
+                            DEFAULT: '#522C11',
+                            light: '#784620'
+                        },
+                        msOrange: {
+                            DEFAULT: '#D96B1E',
+                            hover: '#B95413'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Caveat"', 'cursive'],
+                        sans: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
     </script>
+    <style>
+        body {
+            background-color: #F4EEE2;
+            color: #241205;
+        }
+
+        /* Vidrio cálido para barra de navegación */
+        .nav-glass {
+            background: rgba(250, 246, 238, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Sombra cálida */
+        .wood-shadow {
+            box-shadow: 0 12px 32px -10px rgba(36, 18, 5, 0.16);
+        }
+        .wood-shadow-hover {
+            box-shadow: 0 20px 44px -12px rgba(36, 18, 5, 0.25);
+        }
+
+        /* Ocultar scrollbar en barras horizontales */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
 </head>
-<body class="text-msWood-deep font-sans antialiased min-h-screen flex flex-col selection:bg-msOrange selection:text-white">
+<body id="top" class="font-sans antialiased selection:bg-msOrange selection:text-white">
 
-    <!-- Barra de Anuncios Superior -->
-    <aside id="topAnnouncementBar" class="fixed top-0 left-0 w-full z-50 bg-msWood-deep text-msCream-100 text-xs py-2 px-4 border-b border-msWood-dark/80 transition-transform duration-300">
-        <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-3 font-medium">
-            <div class="flex items-center gap-2 truncate">
-                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-msOrange text-white font-extrabold text-[10px] uppercase tracking-wider shrink-0">
-                    <i data-lucide="sparkles" class="w-3 h-3"></i> Fabrica Activa
-                </span>
-                <span class="truncate text-[11px] sm:text-xs">
-                    Entregas programadas con <strong>transporte propio</strong> en toda la provincia de Misiones y la región.
-                </span>
-            </div>
+    <!-- ==================== NAVEGACIÓN SUPERIOR (ESTILO REFERENCIA) ==================== -->
+    <header id="mainHeader" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 py-3">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
+            
+            <!-- Mini Logo en scroll / mobile -->
+            <a href="#inicio" class="flex items-center gap-2.5 bg-msCream-50/90 backdrop-blur-md px-3.5 py-2 rounded-full border border-msCream-border/80 shadow-xs">
+                <svg class="h-7 w-auto" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 12 10 L 40 10 L 64 62 L 88 10 L 112 10 L 112 90 L 86 90 L 86 42 L 64 90 L 44 90 L 44 42 L 40 90 L 12 90 Z" fill="#3A1E0B"/>
+                    <path d="M 112 10 L 140 10 C 134 16, 137 22, 142 26 C 134 31, 136 38, 143 43 C 134 49, 136 57, 143 62 C 133 68, 135 76, 143 81 C 135 86, 136 90, 140 90 L 112 90 Z" fill="#3A1E0B"/>
+                    <circle cx="168" cy="50" r="15" fill="#D96B1E"/>
+                </svg>
+                <span class="font-sans font-extrabold text-xs tracking-[0.2em] text-msWood-dark uppercase">MADERSOL</span>
+            </a>
 
-            <div class="flex items-center gap-4 shrink-0">
-                <a href="https://wa.me/5493764378882?text=Hola%20Madersol,%20quisiera%20consultar%20disponibilidad%20de%20entrega%20y%20precios" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   onclick="trackLead('TopBar WhatsApp Clic')"
-                   class="hidden sm:inline-flex items-center gap-1.5 text-msOrange hover:text-msOrange-light font-bold text-[11px] uppercase tracking-wider transition-colors">
-                    <span>Consultar cupos</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            <!-- Menú Central -->
+            <nav class="hidden md:flex items-center gap-7 lg:gap-9 bg-msCream-50/85 backdrop-blur-md px-8 py-3 rounded-full border border-msCream-border/80 shadow-xs">
+                <a href="#inicio" class="nav-link text-xs font-extrabold tracking-widest uppercase text-msWood-dark border-b-2 border-msOrange pb-0.5 transition-colors">Inicio</a>
+                <a href="#modelos" class="nav-link text-xs font-bold tracking-widest uppercase text-msWood-dark/80 hover:text-msOrange pb-0.5 transition-colors">Modelos</a>
+                <a href="#nosotros" class="nav-link text-xs font-bold tracking-widest uppercase text-msWood-dark/80 hover:text-msOrange pb-0.5 transition-colors">Nosotros</a>
+                <a href="#proceso" class="nav-link text-xs font-bold tracking-widest uppercase text-msWood-dark/80 hover:text-msOrange pb-0.5 transition-colors">Proceso</a>
+                <a href="#contacto" class="nav-link text-xs font-bold tracking-widest uppercase text-msWood-dark/80 hover:text-msOrange pb-0.5 transition-colors">Contacto</a>
+            </nav>
+
+            <!-- Botón "Solicitá tu cotización" (misma sección que contacto y presupuestos) -->
+            <div class="flex items-center gap-2.5">
+                <a href="#contacto" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-msWood-dark hover:bg-msWood text-msCream-50 font-bold text-xs tracking-wider uppercase transition-all shadow-md hover:scale-105">
+                    <i data-lucide="home" class="w-4 h-4 text-msOrange"></i>
+                    <span>Solicitá tu cotización</span>
                 </a>
-                <button onclick="dismissAnnouncement()" class="text-msCream-300 hover:text-white transition-colors p-0.5" aria-label="Cerrar aviso superior">
-                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                <!-- Botón menú móvil -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-full bg-msCream-50/90 border border-msCream-border text-msWood-dark" aria-label="Abrir menú">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
         </div>
-    </aside>
 
-    <!-- Header Navigation -->
-    <header id="mainHeader" class="fixed top-8 left-0 w-full z-40 header-glass border-b border-msCream-border/80 shadow-xs transition-all duration-200">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-24 flex items-center justify-between gap-4">
-            
-            <a href="#" class="flex items-center gap-4 group py-2" aria-label="Madersol Inicio">
-                <div class="h-14 sm:h-16 flex items-center shrink-0">
-                    <svg class="h-12 sm:h-14 w-auto transition-transform duration-300 group-hover:scale-105 drop-shadow-xs" viewBox="0 0 240 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M 12 10 L 40 10 L 64 62 L 88 10 L 112 10 L 112 90 L 86 90 L 86 42 L 64 90 L 44 90 L 44 42 L 40 90 L 12 90 Z" fill="#583115"/>
-                        <path d="M 112 10 L 140 10 
-                                 C 134 16, 137 22, 142 26 
-                                 C 134 31, 136 38, 143 43 
-                                 C 134 49, 136 57, 143 62 
-                                 C 133 68, 135 76, 143 81 
-                                 C 135 86, 136 90, 140 90 
-                                 L 112 90 Z" fill="#583115"/>
-                        <circle cx="168" cy="50" r="14" fill="#D46820"/>
-                        <text x="28" y="99" font-family="'Outfit', sans-serif" font-weight="800" font-size="12" fill="#583115" letter-spacing="4">MADERSOL</text>
-                    </svg>
-                </div>
-                <div class="hidden md:flex flex-col justify-center border-l-2 border-msCream-border/80 pl-4 py-0.5">
-                    <span class="font-syne text-xl font-bold tracking-wide text-msWood-dark uppercase leading-tight">Madersol</span>
-                    <span class="text-xs uppercase font-bold tracking-widest text-msWood-light mt-0.5">Casas & Módulos Prefabricados</span>
-                    <span class="text-[11px] text-msWood-deep/70 font-semibold">Madera de Pino Seleccionada • Misiones</span>
-                </div>
-            </a>
-
-            <div class="flex items-center gap-3 sm:gap-4">
-                <a href="https://wa.me/5493764378882?text=Hola%20Madersol,%20estoy%20viendo%20la%20web%20y%20quiero%20consultar%20por%20sus%20casas%20y%20m%C3%B3dulos%20prefabricados" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   onclick="trackLead('Header WhatsApp Clic')"
-                   class="hidden lg:inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#136B31] font-bold text-xs transition-colors">
-                    <i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i>
-                    <span>WhatsApp 3764-378882</span>
-                </a>
-
-                <button 
-                    id="openDrawerBtn"
-                    onclick="openDrawer()" 
-                    class="inline-flex items-center gap-2.5 px-5 sm:px-6 py-3 rounded-xl bg-msWood hover:bg-msWood-dark text-white font-bold text-xs sm:text-sm transition-all duration-300 wood-shadow hover:scale-[1.02] active:scale-95"
-                    aria-label="Abrir panel de consultas y contacto"
-                    aria-expanded="false">
-                    <span class="relative flex h-2.5 w-2.5">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-msOrange opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-msOrange"></span>
-                    </span>
-                    <span>Contactos & Presupuestos</span>
-                    <i data-lucide="menu" class="w-4 h-4 ml-1"></i>
-                </button>
-            </div>
+        <!-- Menú desplegable móvil -->
+        <div id="mobileNavPanel" class="hidden md:hidden mx-4 mt-2 p-4 rounded-2xl bg-msCream-50/95 backdrop-blur-md border border-msCream-border shadow-xl space-y-2">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-msWood-dark hover:bg-msCream-200">Inicio</a>
+            <a href="#modelos" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-msWood-dark hover:bg-msCream-200">Modelos</a>
+            <a href="#nosotros" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-msWood-dark hover:bg-msCream-200">Nosotros</a>
+            <a href="#proceso" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-msWood-dark hover:bg-msCream-200">Proceso</a>
+            <a href="#contacto" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-msWood-dark hover:bg-msCream-200">Contacto y Presupuestos</a>
         </div>
     </header>
 
-    <!-- Main Body Area -->
-    <main id="mainContent" class="flex-grow pt-36 pb-20 transition-all duration-200">
+    <!-- ==================== SECCIÓN 1: INICIO (HERO CON BG-PRINCIPAL) ==================== -->
+    <section id="inicio" class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden pt-24 pb-8">
         
-        <!-- Hero Section -->
-        <section class="border-b border-msCream-border/80 pt-6 pb-16 lg:pb-20">
-            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    
-                    <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-msCream-300/80 border border-msCream-border text-msWood-dark text-xs sm:text-sm font-bold uppercase tracking-wider wood-shadow">
-                            <i data-lucide="home" class="w-4 h-4 text-msOrange"></i>
-                            Venta de Casas y Módulos Prefabricados
-                        </div>
+        <!-- Imagen de fondo cargada desde img/bg-principal -->
+        <img 
+            id="heroBgImage"
+            src="img/bg-principal/1.jpg" 
+            alt="Madersol Casas de madera y cabañas" 
+            fetchpriority="high"
+            class="absolute inset-0 w-full h-full object-cover object-center z-0"
+            onerror="handleSmartImageFallback(this, 'img/bg-principal/1', 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1800&q=85')"
+        />
 
-                        <h1 class="font-syne text-4xl sm:text-5xl md:text-6xl lg:text-[3.5rem] font-bold text-msWood-deep tracking-tight leading-[1.08] break-words">
-                            CASAS Y MÓDULOS <br class="hidden sm:inline"/>PREFABRICADOS
-                            <span class="text-msOrange italic underline decoration-msWood/20 underline-offset-8 text-2xl sm:text-3xl md:text-4xl block mt-3 font-semibold">
-                                Tu hogar soñado, rápido y a tu alcance
-                            </span>
-                        </h1>
+        <!-- Degradados suaves para garantizar legibilidad del logo, textos y barra inferior -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#FAF6EE]/92 via-[#FAF6EE]/60 to-transparent lg:w-3/4 z-0 pointer-events-none"></div>
+        <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#241205]/90 via-[#241205]/50 to-transparent z-0 pointer-events-none"></div>
 
-                        <p class="text-msWood-dark/90 text-sm sm:text-base lg:text-lg max-w-2xl font-normal leading-relaxed">
-                            Diseñamos y construimos con <strong>Madera de Pino misionero de primera calidad</strong> y tecnología industrial de precisión. Estructuras sólidas, terminaciones cálidas y montaje rápido en terreno.
-                        </p>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-                            <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-msWood-dark bg-msCream-300/40 p-3 rounded-xl border border-msCream-border/50">
-                                <span class="w-7 h-7 rounded-lg bg-msOrange/20 flex items-center justify-center text-msOrange shrink-0">
-                                    <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-                                </span>
-                                Madera de Pino seleccionada y tratada
-                            </div>
-                            <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-msWood-dark bg-msCream-300/40 p-3 rounded-xl border border-msCream-border/50">
-                                <span class="w-7 h-7 rounded-lg bg-msOrange/20 flex items-center justify-center text-msOrange shrink-0">
-                                    <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-                                </span>
-                                Envíos y armado en Misiones y región
-                            </div>
-                            <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-msWood-dark bg-msCream-300/40 p-3 rounded-xl border border-msCream-border/50">
-                                <span class="w-7 h-7 rounded-lg bg-msOrange/20 flex items-center justify-center text-msOrange shrink-0">
-                                    <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-                                </span>
-                                Modelos estándar y a medida
-                            </div>
-                            <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-msWood-dark bg-msCream-300/40 p-3 rounded-xl border border-msCream-border/50">
-                                <span class="w-7 h-7 rounded-lg bg-msOrange/20 flex items-center justify-center text-msOrange shrink-0">
-                                    <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-                                </span>
-                                Presupuestos directos sin intermediarios
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-4 pt-3">
-                            <a href="#catalogo" class="px-7 py-4 rounded-xl bg-msWood hover:bg-msWood-dark text-white font-bold text-sm transition-all wood-shadow hover:scale-102 flex items-center gap-2.5">
-                                <span>Ver Catálogo de Trabajos</span>
-                                <i data-lucide="arrow-down" class="w-4 h-4 text-msOrange"></i>
-                            </a>
-                            <button onclick="openDrawer()" class="px-7 py-4 rounded-xl bg-msCream-300 hover:bg-msCream-400 text-msWood-deep font-bold text-sm border border-msCream-border transition-colors flex items-center gap-2.5 wood-shadow">
-                                <i data-lucide="phone-forwarded" class="w-4 h-4 text-msOrange"></i>
-                                <span>Pedir Cotización Inmediata</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Tarjeta Visual Rotativa Hero -->
-                    <div class="lg:col-span-5 w-full">
-                        <div class="relative rounded-3xl bg-msCream-300 p-4 sm:p-5 border-2 border-msCream-border wood-shadow">
-                            <div class="relative rounded-2xl overflow-hidden aspect-square sm:aspect-4/3 lg:aspect-square bg-msWood-dark/30 flex items-center justify-center shadow-inner">
-                                <img 
-                                    id="heroRotator1"
-                                    src="img/publi/publi-1.webp" 
-                                    alt="Madersol Fabricación y Armado 1" 
-                                    fetchpriority="high"
-                                    decoding="async"
-                                    class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 z-1"
-                                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80';"
-                                >
-                                <img 
-                                    id="heroRotator2"
-                                    src="img/publi/publi-2.webp" 
-                                    alt="Madersol Fabricación y Armado 2" 
-                                    decoding="async"
-                                    class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 z-2 pointer-events-none"
-                                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1000&q=80';"
-                                >
-                                <div class="absolute top-3 right-3 px-3 py-1 rounded-lg bg-msWood/85 backdrop-blur-xs text-white text-[11px] font-bold border border-white/20 z-10">
-                                    Carpintería & Planta
-                                </div>
-                                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10 bg-msWood/60 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20">
-                                    <span id="dotIndicator1" class="w-2 h-2 rounded-full bg-msOrange transition-all"></span>
-                                    <span id="dotIndicator2" class="w-2 h-2 rounded-full bg-white/50 transition-all"></span>
-                                </div>
-                            </div>
-
-                            <div class="mt-4 px-1">
-                                <div class="flex items-center justify-between gap-2 mb-1">
-                                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-msOrange">Producción Propia</span>
-                                    <span class="text-xs font-bold text-msWood-dark">Misiones</span>
-                                </div>
-                                <h3 class="font-syne font-bold text-2xl text-msWood-deep leading-tight">
-                                    Compromiso y Calidad Madersol
-                                </h3>
-                                <p class="text-xs text-msWood-dark/80 mt-1 leading-relaxed">
-                                    Mano de obra especializada, herramientas de precisión y maderas seleccionadas para garantizar durabilidad en cada estructura.
-                                </p>
-                            </div>
-
-                            <div class="grid grid-cols-3 gap-2.5 mt-4 text-center">
-                                <div class="bg-msCream-150 rounded-xl py-2.5 px-2 border border-msCream-border">
-                                    <span class="block font-syne font-bold text-lg text-msWood">100%</span>
-                                    <span class="text-[10px] uppercase font-bold text-msWood-light tracking-wide">Pino Misionero</span>
-                                </div>
-                                <div class="bg-msCream-150 rounded-xl py-2.5 px-2 border border-msCream-border">
-                                    <span class="block font-syne font-bold text-lg text-msOrange">Rápida</span>
-                                    <span class="text-[10px] uppercase font-bold text-msWood-light tracking-wide">Instalación</span>
-                                </div>
-                                <div class="bg-msCream-150 rounded-xl py-2.5 px-2 border border-msCream-border">
-                                    <span class="block font-syne font-bold text-lg text-msWood">Directo</span>
-                                    <span class="text-[10px] uppercase font-bold text-msWood-light tracking-wide">De Fábrica</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
+        <!-- Contenido Principal Izquierdo -->
+        <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16 my-auto py-8">
+            <div class="max-w-xl space-y-4">
+                
+                <!-- Logotipo Grande MADERSOL (M con sierra + punto naranja) -->
+                <div class="inline-flex flex-col items-start select-none">
+                    <svg class="w-40 sm:w-52 h-auto drop-shadow-sm" viewBox="0 0 210 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 10 8 L 42 8 L 68 64 L 94 8 L 120 8 L 120 96 L 92 96 L 92 44 L 68 96 L 46 96 L 46 44 L 42 96 L 10 96 Z" fill="#3A1E0B"/>
+                        <path d="M 120 8 L 150 8 
+                                 C 143 15, 146 21, 152 26 
+                                 C 143 32, 146 39, 153 45 
+                                 C 143 51, 146 59, 153 65 
+                                 C 142 71, 145 79, 153 85 
+                                 C 144 90, 146 96, 150 96 
+                                 L 120 96 Z" fill="#3A1E0B"/>
+                        <circle cx="182" cy="52" r="16" fill="#D96B1E"/>
+                    </svg>
+                    <span class="font-sans font-black text-3xl sm:text-4xl tracking-[0.14em] text-msOrange uppercase -mt-1 drop-shadow-xs">
+                        MADERSOL
+                    </span>
                 </div>
-            </div>
-        </section>
 
-        <!-- Catalog Section -->
-        <section id="catalogo" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-16 lg:pt-20">
+                <!-- Título Principal -->
+                <h1 class="font-sans font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] text-msWood-dark leading-[1.08] tracking-tight pt-1">
+                    Casas de madera <br/>y cabañas
+                </h1>
+
+                <!-- Frase Manuscrita con Subrayado Naranja -->
+                <div class="relative inline-block pt-1 pb-2">
+                    <p class="font-script font-bold text-3xl sm:text-4xl lg:text-[2.7rem] text-msWood-deep leading-none -rotate-1">
+                        Construyendo tus mejores momentos
+                    </p>
+                    <svg class="w-full h-3 text-msOrange mt-1" viewBox="0 0 300 12" fill="none" preserveAspectRatio="none">
+                        <path d="M2 9 C80 2, 210 2, 298 8" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Botón CTA Principal -->
+                <div class="pt-3">
+                    <a href="#modelos" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-msWood-dark/90 hover:bg-msWood-deep text-msCream-50 font-bold text-xs sm:text-sm tracking-wider uppercase border border-msCream-100/30 shadow-xl transition-all hover:scale-105 group">
+                        <span>Descubrí nuestros modelos</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-msOrange transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Barra Inferior de 4 Pilares + Flecha de Bajada (Igual al diseño) -->
+        <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16 pt-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-center text-white border-t border-white/20 pt-5">
+                
+                <div class="flex items-center gap-3 lg:border-r lg:border-white/25 pr-3">
+                    <i data-lucide="trees" class="w-7 h-7 text-msCream-100 shrink-0 stroke-[1.75]"></i>
+                    <span class="text-xs sm:text-sm font-medium leading-tight text-msCream-50">Madera de<br/>primera calidad</span>
+                </div>
+
+                <div class="flex items-center gap-3 lg:border-r lg:border-white/25 pr-3">
+                    <i data-lucide="drafting-compass" class="w-7 h-7 text-msCream-100 shrink-0 stroke-[1.75]"></i>
+                    <span class="text-xs sm:text-sm font-medium leading-tight text-msCream-50">Diseños a medida</span>
+                </div>
+
+                <div class="flex items-center gap-3 lg:border-r lg:border-white/25 pr-3">
+                    <i data-lucide="shield-check" class="w-7 h-7 text-msCream-100 shrink-0 stroke-[1.75]"></i>
+                    <span class="text-xs sm:text-sm font-medium leading-tight text-msCream-50">Solidez y durabilidad</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <i data-lucide="handshake" class="w-7 h-7 text-msCream-100 shrink-0 stroke-[1.75]"></i>
+                    <span class="text-xs sm:text-sm font-medium leading-tight text-msCream-50">Atención personalizada</span>
+                </div>
+
+            </div>
+
+            <!-- Indicador central de scroll hacia abajo -->
+            <div class="flex justify-center mt-4">
+                <a href="#modelos" aria-label="Bajar a modelos" class="w-9 h-9 rounded-full border border-white/60 flex items-center justify-center text-white hover:bg-msOrange hover:border-msOrange transition-colors animate-bounce">
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 2: MODELOS (CATÁLOGO TAL CUAL CON SUS 5 SECCIONES) ==================== -->
+    <section id="modelos" class="py-20 lg:py-28 bg-msCream-150 border-t border-msCream-border">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
             
+            <!-- Encabezado y Filtros de las 5 secciones -->
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b-2 border-msCream-border">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-widest text-msOrange block mb-2">Galería & Producción</span>
-                    <h2 class="font-syne text-3xl sm:text-4xl lg:text-5xl font-bold text-msWood-deep">
-                        Modelos Realizados & Catálogo
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-msOrange block mb-2">Catálogo Oficial</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-msWood-deep">
+                        Nuestros Modelos & Servicios
                     </h2>
                     <p class="text-msWood-dark/80 text-sm sm:text-base mt-2 max-w-xl">
-                        Explorá nuestras casas, oficinas, transporte, cabañas y lotes de madera. Podés navegar las fotos con las flechas o <strong>deslizando con el dedo</strong> en el celular.
+                        Explorá nuestras casas prefabricadas, oficinas, transporte propio, cabañas de pino y lotes de madera estructural.
                     </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2.5" id="filterBar" role="tablist" aria-label="Filtros de catálogo">
-                    <button onclick="applyFilter('todos', this)" role="tab" aria-selected="true" class="filter-pill active-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-msWood text-white transition-all wood-shadow">
+                <!-- Filtros de Categorías -->
+                <div class="flex flex-wrap items-center gap-2.5" id="filterBar">
+                    <button onclick="applyFilter('todos', this)" class="filter-pill active-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-msWood-dark text-white transition-all wood-shadow">
                         Todos los Trabajos
                     </button>
-                    <button onclick="applyFilter('casas', this)" role="tab" aria-selected="false" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
+                    <button onclick="applyFilter('casas', this)" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
                         Casas Prefabricadas
                     </button>
-                    <button onclick="applyFilter('oficinas', this)" role="tab" aria-selected="false" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
+                    <button onclick="applyFilter('oficinas', this)" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
                         Oficinas & Módulos
                     </button>
-                    <button onclick="applyFilter('transporte', this)" role="tab" aria-selected="false" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
+                    <button onclick="applyFilter('transporte', this)" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
                         Transporte Propio
                     </button>
-                    <button onclick="applyFilter('cabanas', this)" role="tab" aria-selected="false" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
+                    <button onclick="applyFilter('cabanas', this)" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
                         Cabañas de Pino
                     </button>
-                    <button onclick="applyFilter('lote-madera', this)" role="tab" aria-selected="false" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
+                    <button onclick="applyFilter('lote-madera', this)" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-msCream-300 text-msWood-deep hover:bg-msCream-400 border border-msCream-border transition-all">
                         Lote de Madera Estructural
                     </button>
                 </div>
             </div>
 
+            <!-- Grilla de las 5 tarjetas del catálogo -->
             <div id="gridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 mt-12">
-                <!-- Tarjetas dinámicas inyectadas vía JS -->
+                <!-- Generado dinámicamente por JS -->
             </div>
 
-            <div id="noResultsAlert" class="hidden text-center py-24 bg-msCream-300/50 rounded-3xl border-2 border-dashed border-msCream-border mt-10">
-                <i data-lucide="package-open" class="w-14 h-14 text-msWood-light mx-auto mb-4"></i>
-                <h4 class="font-syne font-bold text-msWood-deep text-2xl">No encontramos modelos en esta categoría</h4>
-                <p class="text-sm text-msWood-dark mt-1">Podés consultarnos por WhatsApp por proyectos especiales a medida.</p>
-            </div>
+        </div>
+    </section>
 
-        </section>
-
-        <!-- Instagram Banner Oficial Dinámico -->
-        <section class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 mt-16 lg:mt-24">
-            <div class="relative overflow-hidden bg-gradient-to-br from-msCream-300 via-msCream-200 to-msCream-300 rounded-3xl p-7 sm:p-10 border-2 border-msCream-border wood-shadow hover:wood-shadow-hover transition-all duration-500 group">
+    <!-- ==================== SECCIÓN 3: NOSOTROS (TODA LA INFORMACIÓN EN UN MISMO LUGAR) ==================== -->
+    <section id="nosotros" class="py-20 lg:py-28 bg-msCream-50 border-t border-msCream-border">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
-                <div class="absolute -right-20 -top-20 w-64 h-64 bg-msOrange/10 rounded-full blur-3xl group-hover:scale-125 transition-transform duration-700 pointer-events-none"></div>
-                <div class="absolute -left-16 -bottom-16 w-52 h-52 bg-msWood/5 rounded-full blur-2xl pointer-events-none"></div>
+                <!-- Columna Izquierda: Historia, Compromiso y Estadísticas -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-msCream-200 border border-msCream-border text-msOrange text-xs font-extrabold uppercase tracking-widest">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        <span>Sobre Madersol</span>
+                    </div>
 
-                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-msWood-deep leading-tight">
+                        Compromiso, Calidad y Tradición Maderera desde Misiones
+                    </h2>
+
+                    <p class="text-msWood-dark/90 text-base sm:text-lg leading-relaxed">
+                        En <strong>MADERSOL</strong> nos dedicamos al diseño, fabricación y montaje de casas de madera, cabañas y módulos prefabricados utilizando <strong>Madera de Pino misionero seleccionada de primera calidad</strong>.
+                    </p>
+
+                    <p class="text-msWood-dark/80 text-sm sm:text-base leading-relaxed">
+                        Trabajamos directamente desde nuestra planta y carpintería sin intermediarios, combinando mano de obra especializada con herramientas de precisión para garantizar estructuras sólidas, cálidas y de rápida instalación en tu terreno. Además, contamos con <strong>flota de transporte propia</strong> para llevar tu proyecto de forma segura hasta su destino.
+                    </p>
+
+                    <!-- Métricas clave -->
+                    <div class="grid grid-cols-3 gap-4 pt-2">
+                        <div class="bg-msCream-200/80 rounded-2xl p-4 sm:p-5 border border-msCream-border text-center">
+                            <span class="block font-serif font-bold text-2xl sm:text-3xl text-msWood-dark">100%</span>
+                            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-msWood-light mt-1 block">Pino Misionero</span>
+                        </div>
+                        <div class="bg-msCream-200/80 rounded-2xl p-4 sm:p-5 border border-msCream-border text-center">
+                            <span class="block font-serif font-bold text-2xl sm:text-3xl text-msOrange">Propia</span>
+                            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-msWood-light mt-1 block">Flota de Traslado</span>
+                        </div>
+                        <div class="bg-msCream-200/80 rounded-2xl p-4 sm:p-5 border border-msCream-border text-center">
+                            <span class="block font-serif font-bold text-2xl sm:text-3xl text-msWood-dark">Directo</span>
+                            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-msWood-light mt-1 block">De Fábrica</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Diferenciales y Beneficios -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-msCream-200 rounded-3xl p-6 sm:p-8 border-2 border-msCream-border wood-shadow space-y-5">
+                        <h3 class="font-serif font-bold text-2xl text-msWood-deep border-b border-msCream-border pb-3">
+                            ¿Por qué elegirnos?
+                        </h3>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-msWood-dark text-msOrange flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="trees" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base text-msWood-deep">Madera Seleccionada y Tratada</h4>
+                                <p class="text-xs sm:text-sm text-msWood-dark/80 mt-0.5">Pino estacionado, cepillado y calibrado para máxima resistencia estructural y durabilidad.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-msWood-dark text-msOrange flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="ruler" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base text-msWood-deep">Modelos Estándar y a Medida</h4>
+                                <p class="text-xs sm:text-sm text-msWood-dark/80 mt-0.5">Adaptamos planos, ambientes, aberturas y galerías según las necesidades de tu terreno.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-msWood-dark text-msOrange flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="truck" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base text-msWood-deep">Logística y Armado en Terreno</h4>
+                                <p class="text-xs sm:text-sm text-msWood-dark/80 mt-0.5">Traslado propio y montaje rápido en toda la provincia de Misiones y la región.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-msWood-dark text-msOrange flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="handshake" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm sm:text-base text-msWood-deep">Atención Personalizada</h4>
+                                <p class="text-xs sm:text-sm text-msWood-dark/80 mt-0.5">Acompañamiento constante desde la primera consulta hasta la entrega final de tu casa.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 4: PROCESO (DESLIZANTE INTERACTIVO POR SCROLL) ==================== -->
+    <section id="proceso" class="relative bg-msWood-deep text-white border-t border-msCream-border">
+        
+        <!-- Contenedor alto (400vh) para permitir el deslizamiento fluido de las 4 etapas -->
+        <div id="procesoScrollTrack" class="relative h-[380vh]">
+            
+            <!-- Escenario Fijo (Sticky) que ocupa toda la pantalla mientras se hace scroll -->
+            <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+                
+                <!-- 4 Imágenes de fondo superpuestas (se activan progresivamente al bajar) -->
+                <img 
+                    id="procImg0"
+                    src="img/proceso/1.jpg" 
+                    alt="Etapa 1: Piso de la casa - Imaginamos" 
+                    class="proc-bg-img absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out opacity-100 scale-100"
+                    onerror="handleSmartImageFallback(this, 'img/proceso/1', 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80')"
+                />
+                <img 
+                    id="procImg1"
+                    src="img/proceso/2.jpg" 
+                    alt="Etapa 2: Piso con paredes - Diseñamos" 
+                    class="proc-bg-img absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out opacity-0 scale-105"
+                    onerror="handleSmartImageFallback(this, 'img/proceso/2', 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1600&q=80')"
+                />
+                <img 
+                    id="procImg2"
+                    src="img/proceso/3.jpg" 
+                    alt="Etapa 3: Piso, paredes y techo - Fabricamos" 
+                    class="proc-bg-img absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out opacity-0 scale-105"
+                    onerror="handleSmartImageFallback(this, 'img/proceso/3', 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80')"
+                />
+                <img 
+                    id="procImg3"
+                    src="img/proceso/4.jpg" 
+                    alt="Etapa 4: Casa completa final - Construimos" 
+                    class="proc-bg-img absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out opacity-0 scale-105"
+                    onerror="handleSmartImageFallback(this, 'img/proceso/4', 'https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1600&q=80')"
+                />
+
+                <!-- Capa oscura para contraste perfecto de tipografía -->
+                <div class="absolute inset-0 bg-gradient-to-b from-[#241205]/75 via-[#241205]/55 to-[#241205]/85 pointer-events-none"></div>
+
+                <!-- Contenido Central Interactivo -->
+                <div class="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center">
                     
-                    <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5 w-full lg:w-auto">
+                    <span class="px-4 py-1.5 rounded-full bg-msOrange/90 text-white text-xs font-extrabold uppercase tracking-[0.2em] mb-6 shadow-lg">
+                        Nuestro Proceso Paso a Paso
+                    </span>
+
+                    <!-- Contenedor de Frases Dinámicas -->
+                    <div class="relative h-44 sm:h-52 w-full flex items-center justify-center">
                         
-                        <div class="relative shrink-0">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] p-0.5 shadow-lg group-hover:rotate-6 group-hover:scale-105 transition-all duration-300">
-                                <div class="w-full h-full bg-msWood-deep rounded-[14px] flex items-center justify-center p-3 sm:p-4">
-                                    <svg class="w-full h-full text-white transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-                                    </svg>
+                        <!-- Paso 1 -->
+                        <div id="procText0" class="proc-step-text absolute inset-0 flex flex-col items-center justify-center transition-all duration-500 opacity-100 translate-y-0">
+                            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-msCream-200 mb-2">01 • Base & Cimientos</span>
+                            <h3 class="font-serif font-bold text-5xl sm:text-7xl lg:text-8xl text-white tracking-tight drop-shadow-md">
+                                Imaginamos
+                            </h3>
+                            <p class="font-script text-2xl sm:text-3xl text-msOrange mt-2">
+                                El punto de partida: proyectamos la base de tu futuro hogar
+                            </p>
+                        </div>
+
+                        <!-- Paso 2 -->
+                        <div id="procText1" class="proc-step-text absolute inset-0 flex flex-col items-center justify-center transition-all duration-500 opacity-0 translate-y-6 pointer-events-none">
+                            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-msCream-200 mb-2">02 • Estructura & Paredes</span>
+                            <h3 class="font-serif font-bold text-5xl sm:text-7xl lg:text-8xl text-white tracking-tight drop-shadow-md">
+                                Diseñamos
+                            </h3>
+                            <p class="font-script text-2xl sm:text-3xl text-msOrange mt-2">
+                                Levantamos cada ambiente a medida con precisión milimétrica
+                            </p>
+                        </div>
+
+                        <!-- Paso 3 -->
+                        <div id="procText2" class="proc-step-text absolute inset-0 flex flex-col items-center justify-center transition-all duration-500 opacity-0 translate-y-6 pointer-events-none">
+                            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-msCream-200 mb-2">03 • Cubierta & Terminaciones</span>
+                            <h3 class="font-serif font-bold text-5xl sm:text-7xl lg:text-8xl text-white tracking-tight drop-shadow-md">
+                                Fabricamos
+                            </h3>
+                            <p class="font-script text-2xl sm:text-3xl text-msOrange mt-2">
+                                Ensamblamos techos y detalles en madera de pino seleccionada
+                            </p>
+                        </div>
+
+                        <!-- Paso 4 -->
+                        <div id="procText3" class="proc-step-text absolute inset-0 flex flex-col items-center justify-center transition-all duration-500 opacity-0 translate-y-6 pointer-events-none">
+                            <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-msCream-200 mb-2">04 • Entrega Final en Terreno</span>
+                            <h3 class="font-serif font-bold text-5xl sm:text-7xl lg:text-8xl text-white tracking-tight drop-shadow-md">
+                                Construimos
+                            </h3>
+                            <p class="font-script text-2xl sm:text-3xl text-msOrange mt-2">
+                                Tu casa completa lista para disfrutar tus mejores momentos
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Barra de Progreso y Botones de Salto Directo -->
+                    <div class="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-black/40 backdrop-blur-md p-2 rounded-full border border-white/15">
+                        <button onclick="jumpToProcessStep(0)" class="proc-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-msOrange text-white">1. Imaginamos</button>
+                        <button onclick="jumpToProcessStep(1)" class="proc-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all text-white/75 hover:text-white">2. Diseñamos</button>
+                        <button onclick="jumpToProcessStep(2)" class="proc-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all text-white/75 hover:text-white">3. Fabricamos</button>
+                        <button onclick="jumpToProcessStep(3)" class="proc-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all text-white/75 hover:text-white">4. Construimos</button>
+                    </div>
+
+                    <span class="text-[11px] uppercase tracking-widest text-white/60 mt-5 flex items-center gap-1.5">
+                        <i data-lucide="mouse" class="w-3.5 h-3.5 text-msOrange"></i> Deslizá hacia abajo para ver la evolución
+                    </span>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 5: CONTACTO Y PRESUPUESTOS (UNIFICADA CON SOLICITÁ TU COTIZACIÓN) ==================== -->
+    <section id="contacto" class="py-20 lg:py-28 bg-msCream-150 border-t border-msCream-border">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+            
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-msOrange block mb-2">Contacto & Presupuestos</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-msWood-deep">
+                    Solicitá tu Cotización
+                </h2>
+                <p class="text-msWood-dark/80 text-sm sm:text-base mt-3">
+                    Comunicate directamente con nuestro equipo o completá el formulario para recibir un presupuesto estimado a medida por WhatsApp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                
+                <!-- Columna Izquierda: Toda la información de contacto de Madersol -->
+                <div class="lg:col-span-5 space-y-5">
+                    
+                    <!-- Tarjeta WhatsApp Directo -->
+                    <div class="bg-gradient-to-br from-[#E2F5E5] to-[#D0EFD5] border-2 border-[#A6DFB1] rounded-3xl p-6 wood-shadow">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-sm">
+                                <i data-lucide="message-circle" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold text-[#0D5B23]">WhatsApp Directo</h3>
+                                <p class="text-xs sm:text-sm text-[#1B6F33] mt-1 leading-relaxed">
+                                    Atención comercial inmediata para consultas sobre medidas, modelos, traslados y formas de pago.
+                                </p>
+                                <a href="https://wa.me/5493764378882?text=Hola%20Madersol,%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20para%20una%20casa%20o%20caba%C3%B1a" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer" 
+                                   class="inline-flex items-center gap-2 mt-4 px-5 py-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xs">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    <span>Chatear al +54 9 376 437-8882</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Datos de Contacto -->
+                    <div class="bg-msCream-50 rounded-3xl p-6 border border-msCream-border wood-shadow space-y-4">
+                        <h4 class="text-xs font-black uppercase tracking-wider text-msWood-light">Canales Oficiales</h4>
+
+                        <a href="tel:+5493764378882" class="p-4 rounded-2xl bg-msCream-200 hover:bg-msCream-300 border border-msCream-border flex items-center gap-4 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-msWood-dark text-msOrange flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] text-msWood-light font-bold uppercase">Teléfono y Llamadas</span>
+                                <span class="text-sm sm:text-base font-extrabold text-msWood-deep">+54 9 376 437-8882</span>
+                            </div>
+                        </a>
+
+                        <a href="https://www.instagram.com/mader.sol/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-msCream-200 hover:bg-msCream-300 border border-msCream-border flex items-center gap-4 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-msWood-dark text-msOrange flex items-center justify-center shrink-0">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1">
+                                <span class="block text-[11px] text-msWood-light font-bold uppercase">Instagram Oficial</span>
+                                <span class="text-sm sm:text-base font-extrabold text-msWood-deep">@mader.sol</span>
+                                <span class="block text-[11px] text-msWood-dark/75">Fotos y videos de entregas reales</span>
+                            </div>
+                            <i data-lucide="external-link" class="w-4 h-4 text-msWood-dark"></i>
+                        </a>
+
+                        <div class="p-4 rounded-2xl bg-msCream-200 border border-msCream-border flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-msWood-dark text-msOrange flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] text-msWood-light font-bold uppercase">Ubicación y Cobertura</span>
+                                <span class="text-sm font-extrabold text-msWood-deep">Misiones, Argentina</span>
+                                <span class="block text-xs text-msWood-dark/80">Envíos con transporte propio y armado en toda la región</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Columna Derecha: Formulario de Presupuesto Directo -->
+                <div class="lg:col-span-7">
+                    <div class="bg-msCream-50 rounded-3xl p-6 sm:p-10 border-2 border-msCream-border wood-shadow">
+                        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-msCream-border">
+                            <div class="w-10 h-10 rounded-xl bg-msWood-dark text-msOrange flex items-center justify-center">
+                                <i data-lucide="calculator" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif font-bold text-2xl sm:text-3xl text-msWood-deep">Formulario de Presupuesto</h3>
+                                <p class="text-xs text-msWood-dark/75">Completá tus datos y te respondemos a la brevedad</p>
+                            </div>
+                        </div>
+
+                        <form id="quoteForm" onsubmit="handleQuoteSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-msWood-deep mb-1.5">Nombre y Apellido *</label>
+                                    <input type="text" id="formName" required placeholder="Ej: Juan Pérez" class="w-full bg-white border border-msCream-border rounded-xl px-4 py-3 text-sm text-msWood-deep focus:outline-none focus:border-msOrange focus:ring-1 focus:ring-msOrange">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-msWood-deep mb-1.5">Teléfono / WhatsApp *</label>
+                                    <input type="tel" id="formPhone" required placeholder="Ej: 3764..." class="w-full bg-white border border-msCream-border rounded-xl px-4 py-3 text-sm text-msWood-deep focus:outline-none focus:border-msOrange focus:ring-1 focus:ring-msOrange">
                                 </div>
                             </div>
-                            <span class="absolute -top-1 -right-1 flex h-4 w-4">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-msOrange opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-4 w-4 bg-msOrange border-2 border-msCream-200"></span>
-                            </span>
-                        </div>
 
-                        <div class="space-y-1.5">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-msWood/10 border border-msWood/15 text-msWood-dark text-xs font-bold uppercase tracking-wider">
-                                <span class="w-2 h-2 rounded-full bg-[#E1306C] animate-pulse"></span>
-                                Comunidad Oficial en Misiones
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-msWood-deep mb-1.5">Modelo o Servicio de Interés</label>
+                                    <select id="formType" class="w-full bg-white border border-msCream-border rounded-xl px-4 py-3 text-sm text-msWood-deep focus:outline-none focus:border-msOrange">
+                                        <option value="Casas Prefabricadas">Casas Prefabricadas</option>
+                                        <option value="Cabañas de Pino">Cabañas de Pino</option>
+                                        <option value="Oficinas & Módulos">Oficinas & Módulos Habitacionales</option>
+                                        <option value="Transporte Propio">Transporte Propio / Traslado</option>
+                                        <option value="Lote de Madera Estructural">Lote de Madera Estructural</option>
+                                        <option value="Diseño a Medida">Proyecto / Diseño a Medida</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-msWood-deep mb-1.5">Localidad / Destino de Entrega</label>
+                                    <input type="text" id="formLocation" placeholder="Ej: Posadas, Oberá, Apóstoles..." class="w-full bg-white border border-msCream-border rounded-xl px-4 py-3 text-sm text-msWood-deep focus:outline-none focus:border-msOrange focus:ring-1 focus:ring-msOrange">
+                                </div>
                             </div>
 
-                            <h3 class="font-syne font-bold text-2xl sm:text-3xl lg:text-4xl text-msWood-deep tracking-tight flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                                <span>Instagram:</span>
-                                <a href="https://www.instagram.com/mader.sol/" target="_blank" rel="noopener noreferrer" class="text-msOrange hover:underline decoration-msOrange/40 cursor-pointer">@mader.sol</a>
-                            </h3>
-
-                            <p class="text-sm sm:text-base text-msWood-dark/85 max-w-xl leading-relaxed">
-                                Seguí el día a día en taller, salidas de camiones y fotos de entregas reales en cada localidad de la provincia.
-                            </p>
-
-                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-2">
-                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-white/70 text-msWood-dark border border-msCream-border/80 flex items-center gap-1.5">
-                                    📸 Fotos de Producción
-                                </span>
-                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-white/70 text-msWood-dark border border-msCream-border/80 flex items-center gap-1.5">
-                                    🚛 Traslados en Video
-                                </span>
-                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-white/70 text-msWood-dark border border-msCream-border/80 flex items-center gap-1.5">
-                                    🌲 Casas Terminadas
-                                </span>
+                            <div>
+                                <label class="block text-xs font-bold text-msWood-deep mb-1.5">Detalles del proyecto o medidas aproximadas</label>
+                                <textarea id="formComments" rows="4" placeholder="Contanos qué medidas te gustaría, cantidad de dormitorios o cualquier consulta adicional..." class="w-full bg-white border border-msCream-border rounded-xl px-4 py-3 text-sm text-msWood-deep focus:outline-none focus:border-msOrange focus:ring-1 focus:ring-msOrange resize-none"></textarea>
                             </div>
-                        </div>
 
-                    </div>
-
-                    <div class="w-full sm:w-auto shrink-0 flex flex-col items-center sm:items-end gap-2">
-                        <a href="https://www.instagram.com/mader.sol/" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           onclick="trackLead('Instagram Visita Clic')"
-                           class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-msWood hover:bg-gradient-to-r hover:from-[#c13584] hover:to-[#e1306c] text-white font-extrabold text-sm sm:text-base text-center transition-all duration-300 wood-shadow hover:scale-105 active:scale-95 flex items-center justify-center gap-3 shadow-md group/btn"
-                           aria-label="Abrir perfil de Instagram de Madersol">
-                            <span>Seguir en Instagram</span>
-                            <svg class="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="7" y1="17" x2="17" y2="7"/>
-                                <polyline points="7 7 17 7 17 17"/>
-                            </svg>
-                        </a>
-                        <span class="text-[11px] font-semibold text-msWood-light">Se abre en una pestaña nueva</span>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Sección: Soporte Técnico Web -->
-        <section class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 mt-12 mb-6">
-            <div class="bg-msCream-300/40 border border-msCream-border/80 rounded-2xl p-5 sm:p-6 transition-all duration-300">
-                <button onclick="toggleTechSupport()" class="w-full flex items-center justify-between text-left group">
-                    <div class="flex items-center gap-3">
-                        <span class="w-8 h-8 rounded-lg bg-msWood/10 flex items-center justify-center text-msWood group-hover:bg-msOrange group-hover:text-white transition-colors">
-                            <i data-lucide="wrench" class="w-4 h-4"></i>
-                        </span>
-                        <div>
-                            <span class="text-xs sm:text-sm font-bold text-msWood-deep block group-hover:text-msOrange transition-colors">
-                                ¿Experimentás algún problema técnico o querés dejarnos una sugerencia de la web?
-                            </span>
-                            <span class="text-[11px] text-msWood-light">Hacé clic aquí para reportar errores o sugerencias al soporte técnico.</span>
-                        </div>
-                    </div>
-                    <i id="techSupportIcon" data-lucide="chevron-down" class="w-5 h-5 text-msWood-light transition-transform duration-300"></i>
-                </button>
-
-                <div id="techSupportBox" class="hidden mt-4 pt-4 border-t border-msCream-border/60">
-                    <p class="text-xs text-msWood-dark/80 mb-3">
-                        Tu mensaje nos ayuda a mejorar el funcionamiento del sitio web:
-                    </p>
-                    <textarea 
-                        id="techIssueInput" 
-                        rows="3" 
-                        placeholder="Describí brevemente qué problema ocurrió (ej: no se abre una foto, botón que no responde, texto cortado en tu celular, etc.)..." 
-                        class="w-full bg-white/90 border border-msCream-border rounded-xl p-3 text-xs sm:text-sm text-msWood-deep placeholder-msWood-light/60 focus:outline-none focus:border-msOrange focus:ring-1 focus:ring-msOrange resize-none"
-                    ></textarea>
-                    
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mt-3">
-                        <span class="text-[11px] text-msWood-light flex items-center gap-1.5">
-                            <i data-lucide="message-square" class="w-3.5 h-3.5 text-msOrange"></i>
-                            Contacto directo con el área técnica (+54 9 3758 50-7458)
-                        </span>
-                        <button 
-                            onclick="sendTechnicalFeedback()" 
-                            class="w-full sm:w-auto px-5 py-2.5 bg-msWood hover:bg-msWood-dark text-white text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 wood-shadow hover:scale-102">
-                            <span>Enviar a soporte técnico</span>
-                            <i data-lucide="send" class="w-3.5 h-3.5 text-msOrange"></i>
-                        </button>
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-msWood-dark hover:bg-msWood text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all wood-shadow hover:scale-[1.01] flex items-center justify-center gap-2.5">
+                                <i data-lucide="message-circle" class="w-5 h-5 text-[#25D366]"></i>
+                                <span>Solicitar Presupuesto por WhatsApp</span>
+                            </button>
+                        </form>
                     </div>
                 </div>
+
             </div>
-        </section>
+        </div>
+    </section>
 
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-msCream-300 border-t-2 border-msCream-border py-12 mt-auto">
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-msWood-deep text-msCream-200 py-12 border-t border-msWood">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-8 text-xs text-msWood-dark">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 text-xs">
                 
                 <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-msWood flex items-center justify-center text-white font-syne font-bold text-xl wood-shadow">M</div>
+                    <div class="w-11 h-11 rounded-xl bg-msOrange flex items-center justify-center text-white font-sans font-black text-xl shadow-md">M</div>
                     <div>
-                        <span class="font-syne font-bold text-msWood-deep text-lg block">MADERSOL</span>
-                        <span class="font-medium text-msWood-dark/80">Casas & Módulos Prefabricados • Madera de Pino</span>
+                        <span class="font-sans font-extrabold text-white text-base tracking-widest block">MADERSOL</span>
+                        <span class="text-msCream-300/80">Casas de madera y cabañas • Pino Misionero</span>
                     </div>
                 </div>
 
                 <div class="text-center md:text-left">
-                    <p class="font-bold text-msWood-deep text-sm">Misiones, Argentina • Teléfono: +54 9 376 437-8882</p>
-                    <p class="text-xs text-msWood-dark/70 mt-1">© <span id="yearSpan"></span> MADERSOL. Todos los derechos reservados.</p>
+                    <p class="font-bold text-white text-sm">Misiones, Argentina • Teléfono: +54 9 376 437-8882</p>
+                    <p class="text-msCream-300/70 mt-1">© <span id="yearSpan"></span> MADERSOL. Todos los derechos reservados.</p>
                 </div>
 
-                <div class="flex items-center gap-5 font-bold text-msWood-deep">
-                    <button onclick="openDrawer()" class="hover:text-msOrange transition-colors">Solicitar Presupuesto</button>
-                    <span>•</span>
-                    <a href="https://www.instagram.com/mader.sol/" target="_blank" rel="noopener noreferrer" class="hover:text-msOrange transition-colors">Instagram</a>
-                    <span>•</span>
-                    <a href="#mainContent" class="hover:text-msOrange transition-colors">Volver arriba ↑</a>
+                <div class="flex flex-wrap items-center justify-center gap-5 font-bold text-msCream-100">
+                    <a href="#inicio" class="hover:text-msOrange transition-colors">Inicio</a>
+                    <a href="#modelos" class="hover:text-msOrange transition-colors">Modelos</a>
+                    <a href="#nosotros" class="hover:text-msOrange transition-colors">Nosotros</a>
+                    <a href="#proceso" class="hover:text-msOrange transition-colors">Proceso</a>
+                    <a href="#contacto" class="hover:text-msOrange transition-colors">Contacto</a>
                 </div>
 
             </div>
@@ -477,159 +662,36 @@
     </footer>
 
     <!-- Botón Flotante de WhatsApp -->
-    <a href="https://wa.me/5493764378882?text=Hola%20Madersol,%20quisiera%20pedir%20presupuesto%20y%20conocer%20los%20modelos%20de%20casas%20prefabricadas" 
+    <a href="https://wa.me/5493764378882?text=Hola%20Madersol,%20quisiera%20pedir%20presupuesto%20y%20conocer%20los%20modelos" 
        target="_blank" 
        rel="noopener noreferrer" 
-       onclick="trackLead('Boton Flotante WhatsApp Clic')"
-       class="fixed bottom-8 right-8 z-40 bg-[#25D366] hover:bg-[#1ebd5a] text-white p-4 sm:px-6 sm:py-4 rounded-full shadow-2xl flex items-center gap-3 transition-all hover:scale-105 active:scale-95 group"
-       title="Chatear con Madersol por WhatsApp"
-       aria-label="Abrir chat de WhatsApp con Madersol">
+       class="fixed bottom-6 right-6 z-40 bg-[#25D366] hover:bg-[#1ebd5a] text-white p-4 sm:px-5 sm:py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-all hover:scale-105 active:scale-95"
+       title="Chatear con Madersol por WhatsApp">
         <i data-lucide="message-circle" class="w-6 h-6"></i>
-        <span class="hidden sm:inline font-extrabold text-xs uppercase tracking-wider">WhatsApp 3764-378882</span>
+        <span class="hidden sm:inline font-extrabold text-xs uppercase tracking-wider">WhatsApp</span>
     </a>
 
-    <!-- Offcanvas Right Drawer -->
-    <div id="drawerOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 opacity-0 pointer-events-none transition-opacity duration-300" onclick="closeDrawer()"></div>
-    
-    <aside id="drawerSidebar" role="dialog" aria-modal="true" aria-label="Panel de Contacto y Presupuestos" class="fixed top-0 right-0 h-full w-full max-w-lg bg-msCream-150 border-l-2 border-msCream-border z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
-        
-        <div class="p-6 bg-msCream-300 border-b-2 border-msCream-border flex items-center justify-between">
-            <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-msWood flex items-center justify-center text-white wood-shadow">
-                    <i data-lucide="phone-call" class="w-5 h-5 text-msOrange"></i>
-                </div>
-                <div>
-                    <h3 class="font-syne font-bold text-2xl text-msWood-deep leading-tight">Contacto MADERSOL</h3>
-                    <p class="text-xs text-msWood-dark/80 font-semibold">Atención y cotizaciones directas de fábrica</p>
-                </div>
-            </div>
-            <button id="closeDrawerBtn" onclick="closeDrawer()" class="p-2.5 rounded-xl bg-msCream-200 hover:bg-msCream-400 text-msWood-deep transition-colors" aria-label="Cerrar panel de contacto">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-        </div>
-
-        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+    <!-- ==================== MODAL DE FICHA DE MODELO Y COTIZADOR DE TRANSPORTE ==================== -->
+    <div id="modalOverlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300" onclick="closeModelModal()">
+        <div id="modalContainer" class="bg-msCream-150 border-2 border-msCream-border rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
             
-            <div class="bg-gradient-to-br from-[#E2F5E5] to-[#D0EFD5] border-2 border-[#A6DFB1] rounded-2xl p-5 wood-shadow">
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-sm">
-                        <i data-lucide="message-circle" class="w-7 h-7"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-base font-extrabold text-[#0D5B23]">WhatsApp de Ventas</h4>
-                        <p class="text-xs sm:text-sm text-[#1B6F33] mt-1 leading-relaxed">
-                            Respondemos todas tus dudas sobre medidas de terrenos, formas de pago y plazos de entrega.
-                        </p>
-                        <a href="https://wa.me/5493764378882?text=Hola%20Madersol,%20quisiera%20hacer%20una%20consulta%20por%20un%20modelo%20prefabricado" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           onclick="trackLead('Drawer WhatsApp Ventas Clic')"
-                           class="inline-flex items-center gap-2 mt-3.5 px-5 py-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xs">
-                            <i data-lucide="send" class="w-4 h-4"></i>
-                            <span>Abrir Chat (3764378882)</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="space-y-3.5">
-                <span class="text-xs font-black uppercase tracking-wider text-msWood-light block">Información Directa</span>
-
-                <a href="tel:+5493764378882" onclick="trackLead('Llamada Telefonica Clic')" class="p-4 rounded-2xl bg-msCream-300 hover:bg-msCream-400/80 border border-msCream-border flex items-center gap-3.5 transition-colors" aria-label="Llamar por teléfono al 376 437-8882">
-                    <div class="w-9 h-9 rounded-xl bg-msWood text-msOrange flex items-center justify-center shrink-0">
-                        <i data-lucide="phone" class="w-4 h-4"></i>
-                    </div>
-                    <div>
-                        <span class="block text-[11px] text-msWood-light font-bold uppercase">Llamadas y WhatsApp</span>
-                        <span class="text-sm font-extrabold text-msWood-deep">+54 9 376 437-8882</span>
-                    </div>
-                </a>
-
-                <a href="https://www.instagram.com/mader.sol/" target="_blank" rel="noopener noreferrer" onclick="trackLead('Drawer Instagram Clic')" class="p-4 rounded-2xl bg-msCream-300 hover:bg-msCream-400/80 border border-msCream-border flex items-center gap-3.5 transition-colors" aria-label="Visitar Instagram de Madersol">
-                    <div class="w-9 h-9 rounded-xl bg-msWood text-msOrange flex items-center justify-center shrink-0">
-                        <i data-lucide="instagram" class="w-4 h-4"></i>
-                    </div>
-                    <div class="flex-1">
-                        <span class="block text-[11px] text-msWood-light font-bold uppercase">Instagram</span>
-                        <span class="text-sm font-extrabold text-msWood-deep">@mader.sol</span>
-                    </div>
-                    <i data-lucide="external-link" class="w-4 h-4 text-msWood-dark"></i>
-                </a>
-
-                <div class="p-4 rounded-2xl bg-msCream-300 border border-msCream-border flex items-center gap-3.5">
-                    <div class="w-9 h-9 rounded-xl bg-msWood text-msOrange flex items-center justify-center shrink-0">
-                        <i data-lucide="map-pin" class="w-4 h-4"></i>
-                    </div>
-                    <div>
-                        <span class="block text-[11px] text-msWood-light font-bold uppercase">Ubicación</span>
-                        <span class="text-xs font-bold text-msWood-deep">Misiones, Argentina (Entregas y armados en toda la zona)</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="pt-4 border-t-2 border-msCream-border">
-                <span class="text-xs font-black uppercase tracking-wider text-msWood-light block mb-3.5">Pedir Presupuesto Estimado</span>
+            <div class="relative h-64 sm:h-80 w-full overflow-hidden bg-msWood shrink-0 select-none">
+                <img id="mImg" src="" alt="Modelo Madersol" class="w-full h-full object-cover transition-opacity duration-300">
                 
-                <form id="drawerForm" onsubmit="handleDrawerSubmit(event)" class="space-y-3.5">
-                    <div>
-                        <label for="formName" class="block text-xs font-bold text-msWood-deep mb-1">Nombre y Apellido</label>
-                        <input type="text" id="formName" required placeholder="Tu nombre" class="w-full bg-white/90 border border-msCream-border rounded-xl px-3.5 py-2.5 text-xs text-msWood-deep focus:outline-none focus:border-msOrange focus:ring-1 focus:ring-msOrange">
-                    </div>
-                    <div>
-                        <label for="formPhone" class="block text-xs font-bold text-msWood-deep mb-1">Teléfono</label>
-                        <input type="tel" id="formPhone" required placeholder="Ej: 3764..." class="w-full bg-white/90 border border-msCream-border rounded-xl px-3.5 py-2.5 text-xs text-msWood-deep focus:outline-none focus:border-msOrange focus:ring-1 focus:ring-msOrange">
-                    </div>
-                    <div>
-                        <label for="formType" class="block text-xs font-bold text-msWood-deep mb-1">Tipo de obra o servicio</label>
-                        <select id="formType" class="w-full bg-white/90 border border-msCream-border rounded-xl px-3.5 py-2.5 text-xs text-msWood-deep focus:outline-none focus:border-msOrange">
-                            <option value="Casas Prefabricadas">Casas Prefabricadas</option>
-                            <option value="Oficinas & Módulos">Oficinas & Módulos Habitacionales</option>
-                            <option value="Transporte Propio">Transporte Propio / Traslado</option>
-                            <option value="Cabañas de Pino">Cabañas de Pino</option>
-                            <option value="Lote de Madera Estructural">Lote de Madera Estructural</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="formComments" class="block text-xs font-bold text-msWood-deep mb-1">Detalles del terreno o ambientes deseados</label>
-                        <textarea id="formComments" rows="3" placeholder="Ej: medidas de terreno, localidad o destino de traslado..." class="w-full bg-white/90 border border-msCream-border rounded-xl px-3.5 py-2.5 text-xs text-msWood-deep focus:outline-none focus:border-msOrange focus:ring-1 focus:ring-msOrange resize-none"></textarea>
-                    </div>
-                    
-                    <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-msWood hover:bg-msWood-dark text-white font-extrabold text-xs uppercase tracking-wider transition-all wood-shadow hover:scale-102 flex items-center justify-center gap-2">
-                        <span>Enviar Consulta por WhatsApp</span>
-                        <i data-lucide="send" class="w-4 h-4 text-msOrange"></i>
-                    </button>
-                </form>
-            </div>
-
-        </div>
-    </aside>
-
-    <!-- Modal for Model Details -->
-    <div id="modalOverlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300" onclick="closeModelModal(event)">
-        <div id="modalContainer" role="dialog" aria-modal="true" aria-labelledby="mTitle" class="bg-msCream-150 border-2 border-msCream-border rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
-            
-            <div id="modalImageContainer" class="relative h-64 sm:h-80 w-full overflow-hidden bg-msWood-dark/30 shrink-0 select-none touch-pan-y group/visor">
-                <img id="mImgA" src="" alt="Modelo Madersol" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100 z-1 cursor-zoom-in" onclick="openLightbox()">
-                <img id="mImgB" src="" alt="Modelo Madersol" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-2 cursor-zoom-in" onclick="openLightbox()">
-                
-                <button onclick="openLightbox()" class="absolute top-4 left-4 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white transition-colors z-20" aria-label="Ver imagen en pantalla completa">
-                    <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                </button>
-
-                <button id="closeModalBtn" onclick="closeModelModal()" class="absolute top-4 right-4 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white transition-colors z-20" aria-label="Cerrar modal de detalles">
+                <button onclick="closeModelModal()" class="absolute top-4 right-4 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white transition-colors z-20" aria-label="Cerrar modal">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
 
-                <span id="mTag" class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-lg bg-msWood/90 text-white font-bold text-xs uppercase tracking-wider border border-msCream-border z-20 pointer-events-none"></span>
+                <span id="mTag" class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-lg bg-msWood-dark/90 text-white font-bold text-xs uppercase tracking-wider border border-msCream-border z-20"></span>
 
-                <button id="modalPrevBtn" onclick="prevModalPhoto(event)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all z-20" aria-label="Foto anterior en modal">
+                <button id="modalPrevBtn" onclick="prevModalPhoto(event)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all z-20">
                     <i data-lucide="chevron-left" class="w-6 h-6"></i>
                 </button>
-                <button id="modalNextBtn" onclick="nextModalPhoto(event)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all z-20" aria-label="Siguiente foto en modal">
+                <button id="modalNextBtn" onclick="nextModalPhoto(event)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-all z-20">
                     <i data-lucide="chevron-right" class="w-6 h-6"></i>
                 </button>
 
-                <div id="modalPhotoBadge" class="absolute bottom-4 right-4 px-2.5 py-1 rounded bg-black/60 text-white text-[11px] font-bold z-20 flex items-center gap-1 pointer-events-none">
+                <div id="modalPhotoBadge" class="absolute bottom-4 right-4 px-2.5 py-1 rounded bg-black/60 text-white text-[11px] font-bold z-20 flex items-center gap-1">
                     <i data-lucide="camera" class="w-3.5 h-3.5 text-msOrange"></i>
                     <span id="modalPhotoIndex">1 / 1</span>
                 </div>
@@ -637,13 +699,11 @@
 
             <div class="p-6 sm:p-8 overflow-y-auto">
                 <div class="flex items-center justify-between text-xs text-msWood-dark mb-2">
-                    <span id="mDims" class="font-bold text-msWood-deep flex items-center gap-1.5 text-sm">
-                        <i data-lucide="ruler" class="w-4 h-4 text-msOrange"></i>
-                    </span>
+                    <span id="mDims" class="font-bold text-msWood-deep flex items-center gap-1.5 text-sm"></span>
                     <span id="mDelivery" class="bg-msCream-300 px-3 py-1 rounded-lg text-msWood-deep font-bold border border-msCream-border"></span>
                 </div>
 
-                <h3 id="mTitle" class="font-syne font-bold text-3xl sm:text-4xl text-msWood-deep mb-2.5"></h3>
+                <h3 id="mTitle" class="font-serif font-bold text-3xl sm:text-4xl text-msWood-deep mb-2.5"></h3>
                 <p id="mDesc" class="text-msWood-dark text-sm sm:text-base leading-relaxed mb-5"></p>
 
                 <div id="mSpecsBox" class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-msCream-300 border border-msCream-border text-xs mb-5">
@@ -661,8 +721,9 @@
                     </div>
                 </div>
 
+                <!-- Cotizador de envío para Transporte Propio -->
                 <div id="transportLocationBox" class="hidden mb-5 bg-msCream-300 p-4 rounded-2xl border border-msCream-border">
-                    <label for="transportAddressInput" class="block text-xs font-black uppercase tracking-wider text-msWood-deep mb-1.5 flex items-center gap-2">
+                    <label class="block text-xs font-black uppercase tracking-wider text-msWood-deep mb-1.5 flex items-center gap-2">
                         <i data-lucide="map-pin" class="w-4 h-4 text-msOrange"></i>
                         Ingresá tu localidad o dirección de entrega:
                     </label>
@@ -670,124 +731,137 @@
                         type="text" 
                         id="transportAddressInput" 
                         placeholder="Ej: Posadas, Garupá, Oberá, etc." 
-                        class="w-full bg-white border border-msCream-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-msWood-deep font-semibold focus:outline-none focus:border-msOrange focus:ring-1 focus:ring-msOrange shadow-inner"
+                        class="w-full bg-white border border-msCream-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-msWood-deep font-semibold focus:outline-none focus:border-msOrange"
                         oninput="updateTransportWhatsAppUrl()"
                     >
-                    <span class="text-[11px] text-msWood-dark/70 mt-1 block">Calculamos el flete y la logística de traslado de inmediato.</span>
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t-2 border-msCream-border pt-5">
                     <button onclick="closeModelModal()" class="text-xs font-bold text-msWood-dark hover:text-msWood-deep transition-colors order-2 sm:order-1">
-                        ← Volver al catálogo
+                        ← Volver a modelos
                     </button>
-                    <a id="mWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5 wood-shadow transition-transform hover:scale-102 order-1 sm:order-2">
+                    <a id="mWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5 wood-shadow transition-transform hover:scale-102 order-1 sm:order-2">
                         <i data-lucide="message-circle" class="w-4 h-4"></i>
                         <span id="mWaBtnText">Consultar este modelo por WhatsApp</span>
                     </a>
                 </div>
-
             </div>
-
         </div>
     </div>
 
-    <!-- Lightbox Pantalla Completa Real (Aislado y por encima de todo) -->
-    <div id="lightboxOverlay" class="fixed inset-0 hidden items-center justify-center p-4 sm:p-8 bg-black/95 backdrop-blur-md opacity-0 transition-opacity duration-300 select-none" style="z-index: 99999;" onclick="closeLightbox()">
-        <!-- Botón Cerrar -->
-        <button onclick="closeLightbox()" class="absolute top-5 right-5 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all hover:scale-105" style="z-index: 100000;" aria-label="Cerrar pantalla completa">
-            <i data-lucide="x" class="w-6 h-6"></i>
-        </button>
-
-        <!-- Flechas de navegación -->
-        <button onclick="prevLightboxPhoto(event)" class="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all hover:scale-105" style="z-index: 100000;" aria-label="Foto anterior">
-            <i data-lucide="chevron-left" class="w-7 h-7"></i>
-        </button>
-        <button onclick="nextLightboxPhoto(event)" class="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all hover:scale-105" style="z-index: 100000;" aria-label="Siguiente foto">
-            <i data-lucide="chevron-right" class="w-7 h-7"></i>
-        </button>
-        
-        <!-- Contenedor de la Imagen Ampliada centrada -->
-        <div class="relative w-full h-full flex items-center justify-center pointer-events-none">
-            <img id="lightboxImg" src="" alt="Vista ampliada" class="max-w-[92vw] max-h-[85vh] object-contain rounded-xl shadow-2xl transition-opacity duration-200 pointer-events-auto" onclick="event.stopPropagation()">
-        </div>
-        
-        <!-- Contador inferior -->
-        <div id="lightboxCounter" class="absolute bottom-5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-white/10 text-white font-bold text-xs tracking-wider backdrop-blur-md pointer-events-none"></div>
-    </div>
-
-    <!-- JavaScript Application Logic -->
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
     <script>
-        function dismissAnnouncement() {
-            const bar = document.getElementById('topAnnouncementBar');
-            const header = document.getElementById('mainHeader');
-            const main = document.getElementById('mainContent');
-            if (bar) bar.classList.add('-translate-y-full');
-            if (header) {
-                header.classList.remove('top-8');
-                header.classList.add('top-0');
-            }
-            if (main) {
-                main.classList.remove('pt-36');
-                main.classList.add('pt-28');
+        // Detector automático de extensiones de imagen (.jpg, .jfif, .png, .webp)
+        function handleSmartImageFallback(imgEl, basePath, finalFallback) {
+            const exts = ['.jpg', '.jfif', '.jpeg', '.png', '.webp', '.JPG', '.JFIF'];
+            let attempt = parseInt(imgEl.dataset.attempt || '0', 10) + 1;
+            imgEl.dataset.attempt = attempt;
+            if (attempt < exts.length) {
+                imgEl.src = basePath + exts[attempt];
+            } else {
+                imgEl.onerror = null;
+                imgEl.src = finalFallback;
             }
         }
 
-        function trackLead(actionName, details = {}) {
-            try {
-                if (window.dataLayer && Array.isArray(window.dataLayer)) {
-                    window.dataLayer.push({
-                        event: 'generate_lead',
-                        lead_action: actionName,
-                        ...details
-                    });
-                }
-                if (typeof window.gtag === 'function') {
-                    window.gtag('event', 'generate_lead', {
-                        event_category: 'Contacto WhatsApp',
-                        event_label: actionName,
-                        ...details
-                    });
-                }
-            } catch (err) {
-                console.debug('Analytics no inicializado:', err);
-            }
+        // Menú móvil
+        function toggleMobileMenu() {
+            const panel = document.getElementById('mobileNavPanel');
+            panel.classList.toggle('hidden');
         }
 
-        let currentHero = 1;
-        function startHeroRotator() {
-            setInterval(() => {
-                const img1 = document.getElementById('heroRotator1');
-                const img2 = document.getElementById('heroRotator2');
-                const dot1 = document.getElementById('dotIndicator1');
-                const dot2 = document.getElementById('dotIndicator2');
+        // ==================== DESLIZANTE INTERACTIVO DE "PROCESO" ====================
+        let currentProcessStep = 0;
 
-                if (!img1 || !img2) return;
+        function setProcessStep(stepIndex) {
+            if (stepIndex === currentProcessStep) return;
+            currentProcessStep = stepIndex;
 
-                if (currentHero === 1) {
-                    img2.classList.remove('opacity-0', 'pointer-events-none');
-                    img2.classList.add('opacity-100');
-                    img1.classList.remove('opacity-100');
-                    img1.classList.add('opacity-0');
-                    if (dot1 && dot2) {
-                        dot1.classList.replace('bg-msOrange', 'bg-white/50');
-                        dot2.classList.replace('bg-white/50', 'bg-msOrange');
-                    }
-                    currentHero = 2;
+            const imgs = document.querySelectorAll('.proc-bg-img');
+            const texts = document.querySelectorAll('.proc-step-text');
+            const pills = document.querySelectorAll('.proc-pill');
+
+            imgs.forEach((img, i) => {
+                if (i === stepIndex) {
+                    img.classList.remove('opacity-0', 'scale-105');
+                    img.classList.add('opacity-100', 'scale-100');
                 } else {
-                    img1.classList.remove('opacity-0');
-                    img1.classList.add('opacity-100');
-                    img2.classList.remove('opacity-100');
-                    img2.classList.add('opacity-0', 'pointer-events-none');
-                    if (dot1 && dot2) {
-                        dot2.classList.replace('bg-msOrange', 'bg-white/50');
-                        dot1.classList.replace('bg-white/50', 'bg-msOrange');
-                    }
-                    currentHero = 1;
+                    img.classList.remove('opacity-100', 'scale-100');
+                    img.classList.add('opacity-0', 'scale-105');
                 }
-            }, 4000);
+            });
+
+            texts.forEach((txt, i) => {
+                if (i === stepIndex) {
+                    txt.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+                    txt.classList.add('opacity-100', 'translate-y-0');
+                } else {
+                    txt.classList.remove('opacity-100', 'translate-y-0');
+                    txt.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+                }
+            });
+
+            pills.forEach((pill, i) => {
+                if (i === stepIndex) {
+                    pill.classList.add('bg-msOrange', 'text-white');
+                    pill.classList.remove('text-white/75');
+                } else {
+                    pill.classList.remove('bg-msOrange', 'text-white');
+                    pill.classList.add('text-white/75');
+                }
+            });
         }
 
-        // Catálogo actualizado a formato .webp
+        function jumpToProcessStep(stepIndex) {
+            const track = document.getElementById('procesoScrollTrack');
+            if (!track) return;
+            const trackTop = track.offsetTop;
+            const scrollableDistance = track.offsetHeight - window.innerHeight;
+            const targetScroll = trackTop + (scrollableDistance * (stepIndex / 3.2)) + 10;
+            window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+        }
+
+        function handleScrollEffects() {
+            // 1. Actualizar progreso en sección Proceso
+            const track = document.getElementById('procesoScrollTrack');
+            if (track) {
+                const rect = track.getBoundingClientRect();
+                const scrollableHeight = track.offsetHeight - window.innerHeight;
+                if (scrollableHeight > 0) {
+                    const scrolled = -rect.top;
+                    const progress = Math.max(0, Math.min(1, scrolled / scrollableHeight));
+                    const step = Math.min(3, Math.floor(progress * 4));
+                    setProcessStep(step);
+                }
+            }
+
+            // 2. Resaltar enlace activo en barra superior
+            const sections = ['inicio', 'modelos', 'nosotros', 'proceso', 'contacto'];
+            const navLinks = document.querySelectorAll('.nav-link');
+            let currentSection = 'inicio';
+
+            sections.forEach(secId => {
+                const el = document.getElementById(secId);
+                if (el && window.scrollY >= el.offsetTop - 200) {
+                    currentSection = secId;
+                }
+            });
+
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href').replace('#', '');
+                if (href === currentSection) {
+                    link.classList.add('border-b-2', 'border-msOrange', 'font-extrabold');
+                    link.classList.remove('text-msWood-dark/80', 'font-bold');
+                } else {
+                    link.classList.remove('border-b-2', 'border-msOrange', 'font-extrabold');
+                    link.classList.add('text-msWood-dark/80', 'font-bold');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScrollEffects, { passive: true });
+
+        // ==================== CATÁLOGO DE MODELOS (TAL CUAL ESTABA) ====================
         const modelsData = [
             {
                 id: 1,
@@ -801,8 +875,8 @@
                 delivery: "Instalación rápida en terreno",
                 desc: "Construcción sólida y cálida en pino seleccionado. Panelería encastrada de alta precisión, aberturas reforzadas y terminación protectora lista para habitar.",
                 images: [
-                    "img/casas/casas-1.webp",
-                    "img/casas/casas-2.webp"
+                    "img/casas/casas-1.jfif",
+                    "img/casas/casas-2.jfif"
                 ],
                 fallbackImage: "https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80"
             },
@@ -818,7 +892,7 @@
                 delivery: "Entrega inmediata",
                 desc: "Módulos habitacionales ideales para oficinas en obra, puestos de control o despachos. Estructura aislada y transportable en una sola pieza.",
                 images: [
-                    "img/oficinas/oficinas-1.webp"
+                    "img/oficinas/oficinas-1.jfif"
                 ],
                 fallbackImage: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1000&q=80"
             },
@@ -835,10 +909,10 @@
                 delivery: "Misiones y toda la región",
                 desc: "Contamos con vehiculo propio para el traslado de Casas, oficinas, modulos, etc.",
                 images: [
-                    "img/transporte/transporte-1.webp",
-                    "img/transporte/transporte-2.webp",
-                    "img/transporte/transporte-3.webp",
-                    "img/transporte/transporte-4.webp"
+                    "img/transporte/transporte-1.jfif",
+                    "img/transporte/transporte-2.jfif",
+                    "img/transporte/transporte-3.jfif",
+                    "img/transporte/transporte-4.jfif"
                 ],
                 fallbackImage: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=80"
             },
@@ -854,12 +928,12 @@
                 delivery: "Fabricación a medida",
                 desc: "Diseños cálidos y confortables construidos con madera de pino seleccionada de aserradero propio. Excelente aislación térmica y estética natural.",
                 images: [
-                    "img/madera-pino/pino-1.webp",
-                    "img/madera-pino/pino-2.webp",
-                    "img/madera-pino/pino-3.webp",
-                    "img/madera-pino/pino-4.webp",
-                    "img/madera-pino/pino-5.webp",
-                    "img/madera-pino/pino-6.webp"
+                    "img/madera-pino/pino-1.jfif",
+                    "img/madera-pino/pino-2.jfif",
+                    "img/madera-pino/pino-3.jfif",
+                    "img/madera-pino/pino-4.jfif",
+                    "img/madera-pino/pino-5.jfif",
+                    "img/madera-pino/pino-6.jfif"
                 ],
                 fallbackImage: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1000&q=80"
             },
@@ -875,9 +949,9 @@
                 delivery: "Stock permanente",
                 desc: "Madera seleccionada directamente de aserradero, sin nudos muertos, cepillada y calibrada con herramientas industriales de alta calidad.",
                 images: [
-                    "img/lote-madera/lote-madera-1.webp",
-                    "img/lote-madera/lote-madera-2.webp",
-                    "img/lote-madera/lote-madera-3.webp"
+                    "img/lote-madera/lote-madera-1.jpg",
+                    "img/lote-madera/lote-madera-2.jpg",
+                    "img/lote-madera/lote-madera-3.jfif"
                 ],
                 fallbackImage: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1000&q=80"
             }
@@ -885,39 +959,26 @@
 
         let activeCardIntervals = {};
         let cardCurrentIndices = {};
-        let cardActiveLayers = {};
 
         function renderModels(list) {
             const container = document.getElementById('gridContainer');
-            const alertBox = document.getElementById('noResultsAlert');
             if (!container) return;
 
             Object.values(activeCardIntervals).forEach(clearInterval);
             activeCardIntervals = {};
             cardCurrentIndices = {};
-            cardActiveLayers = {};
             container.innerHTML = '';
-
-            if (list.length === 0) {
-                if (alertBox) alertBox.classList.remove('hidden');
-                return;
-            }
-            if (alertBox) alertBox.classList.add('hidden');
 
             list.forEach(item => {
                 cardCurrentIndices[item.id] = 0;
-                cardActiveLayers[item.id] = 'A';
-
                 const card = document.createElement('article');
-                card.className = "group bg-msCream-300 rounded-3xl overflow-hidden border-2 border-msCream-border hover:border-msWood transition-all duration-300 wood-shadow hover:wood-shadow-hover flex flex-col cursor-pointer";
+                card.className = "group bg-msCream-50 rounded-3xl overflow-hidden border-2 border-msCream-border hover:border-msWood transition-all duration-300 wood-shadow hover:wood-shadow-hover flex flex-col cursor-pointer";
                 card.onclick = () => openModelModal(item);
 
-                const fallbackUrl = item.fallbackImage || 'https://placehold.co/600x400/EADBC8/583115?text=MADERSOL+Pino';
+                const fallbackUrl = item.fallbackImage;
                 const initialImg = (item.images && item.images.length > 0) ? item.images[0] : fallbackUrl;
-                const cardImgA = `card-img-a-${item.id}`;
-                const cardImgB = `card-img-b-${item.id}`;
+                const cardImgId = `card-img-${item.id}`;
                 const cardBadgeId = `card-badge-${item.id}`;
-                const cardWrapperId = `card-wrapper-${item.id}`;
                 const hasMultiple = item.images && item.images.length > 1;
 
                 const dotsHtml = hasMultiple ? `
@@ -929,48 +990,37 @@
                 ` : '';
 
                 card.innerHTML = `
-                    <div id="${cardWrapperId}" class="relative h-64 sm:h-72 w-full overflow-hidden bg-msWood-dark/20 select-none touch-pan-y">
+                    <div class="relative h-64 sm:h-72 w-full overflow-hidden bg-msWood select-none">
                         <img 
-                            id="${cardImgA}"
+                            id="${cardImgId}"
                             src="${initialImg}" 
                             alt="${item.title}" 
                             loading="lazy"
-                            decoding="async"
-                            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100 z-1 group-hover:scale-105 transition-transform"
+                            class="w-full h-full object-cover transition-opacity duration-300 group-hover:scale-105"
                             onerror="this.onerror=null; this.src='${fallbackUrl}';"
                         />
-                        <img 
-                            id="${cardImgB}"
-                            src="" 
-                            alt="${item.title}" 
-                            loading="lazy"
-                            decoding="async"
-                            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0 z-2 group-hover:scale-105 transition-transform"
-                            onerror="this.onerror=null; this.src='${fallbackUrl}';"
-                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-msWood-deep/80 via-transparent to-transparent pointer-events-none"></div>
                         
-                        <div class="absolute inset-0 bg-gradient-to-t from-msWood-deep/80 via-transparent to-transparent pointer-events-none z-10"></div>
-                        
-                        <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-msCream-100/90 backdrop-blur-md text-msWood font-extrabold text-[11px] uppercase tracking-wider border border-msCream-border pointer-events-none z-20">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-msCream-50/90 backdrop-blur-md text-msWood font-extrabold text-[11px] uppercase tracking-wider border border-msCream-border pointer-events-none">
                             ${item.categoryLabel}
                         </span>
 
-                        <span class="absolute bottom-4 right-4 text-xs text-white bg-msWood/90 px-2.5 py-1 rounded-md font-bold pointer-events-none z-20">
+                        <span class="absolute bottom-4 right-4 text-xs text-white bg-msWood-dark/90 px-2.5 py-1 rounded-md font-bold pointer-events-none">
                             ${item.area}
                         </span>
 
                         ${hasMultiple ? `
-                        <div class="absolute inset-y-0 left-2 flex items-center z-30" onclick="event.stopPropagation()">
-                            <button onclick="changeCardPhoto(${item.id}, -1)" class="w-8 h-8 rounded-full bg-black/40 hover:bg-black/75 text-white flex items-center justify-center transition-all opacity-80 hover:opacity-100" aria-label="Foto anterior de ${item.title}">
+                        <div class="absolute inset-y-0 left-2 flex items-center z-20" onclick="event.stopPropagation()">
+                            <button onclick="changeCardPhoto(${item.id}, -1)" class="w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 text-white flex items-center justify-center transition-all" aria-label="Foto anterior">
                                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
                             </button>
                         </div>
-                        <div class="absolute inset-y-0 right-2 flex items-center z-30" onclick="event.stopPropagation()">
-                            <button onclick="changeCardPhoto(${item.id}, 1)" class="w-8 h-8 rounded-full bg-black/40 hover:bg-black/75 text-white flex items-center justify-center transition-all opacity-80 hover:opacity-100" aria-label="Siguiente foto de ${item.title}">
+                        <div class="absolute inset-y-0 right-2 flex items-center z-20" onclick="event.stopPropagation()">
+                            <button onclick="changeCardPhoto(${item.id}, 1)" class="w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 text-white flex items-center justify-center transition-all" aria-label="Siguiente foto">
                                 <i data-lucide="chevron-right" class="w-5 h-5"></i>
                             </button>
                         </div>
-                        <span id="${cardBadgeId}" class="absolute bottom-4 left-4 text-[11px] text-white/95 bg-black/60 backdrop-blur-xs px-2.5 py-0.5 rounded-md flex items-center gap-1 font-bold z-20 pointer-events-none">
+                        <span id="${cardBadgeId}" class="absolute bottom-4 left-4 text-[11px] text-white/95 bg-black/60 backdrop-blur-xs px-2.5 py-0.5 rounded-md flex items-center gap-1 font-bold z-10 pointer-events-none">
                             <i data-lucide="camera" class="w-3.5 h-3.5 text-msOrange"></i> 1 / ${item.images.length}
                         </span>
                         ${dotsHtml}` : ''}
@@ -982,10 +1032,10 @@
                                 <i data-lucide="${item.isTransport ? 'truck' : 'ruler'}" class="w-4 h-4 text-msOrange"></i>
                                 <span>${item.dimensions}</span>
                             </div>
-                            <h3 class="font-syne font-bold text-2xl text-msWood-deep group-hover:text-msOrange transition-colors leading-snug">
+                            <h3 class="font-serif font-bold text-2xl text-msWood-deep group-hover:text-msOrange transition-colors leading-snug">
                                 ${item.title}
                             </h3>
-                            <p class="mt-2 text-xs sm:text-sm text-msWood-dark/85 line-clamp-2 leading-relaxed font-normal">
+                            <p class="mt-2 text-xs sm:text-sm text-msWood-dark/85 line-clamp-2 leading-relaxed">
                                 ${item.desc}
                             </p>
                         </div>
@@ -1001,17 +1051,9 @@
                 container.appendChild(card);
 
                 if (hasMultiple) {
-                    const cardWrapper = document.getElementById(cardWrapperId);
-                    if (cardWrapper) {
-                        attachSwipeListener(cardWrapper, 
-                            () => changeCardPhoto(item.id, 1, true),
-                            () => changeCardPhoto(item.id, -1, true)
-                        );
-                    }
-
                     activeCardIntervals[item.id] = setInterval(() => {
                         changeCardPhoto(item.id, 1, false);
-                    }, 4500 + (item.id * 300));
+                    }, 4000 + (item.id * 400));
                 }
             });
 
@@ -1031,27 +1073,16 @@
             idx = (idx + step + item.images.length) % item.images.length;
             cardCurrentIndices[itemId] = idx;
 
-            const imgA = document.getElementById(`card-img-a-${itemId}`);
-            const imgB = document.getElementById(`card-img-b-${itemId}`);
+            const targetImg = document.getElementById(`card-img-${itemId}`);
             const badge = document.getElementById(`card-badge-${itemId}`);
-            const nextSrc = item.images[idx];
+            const dots = document.querySelectorAll(`.card-dot-${itemId}`);
 
-            if (imgA && imgB) {
-                if (cardActiveLayers[itemId] === 'A') {
-                    imgB.src = nextSrc;
-                    imgB.classList.remove('opacity-0');
-                    imgB.classList.add('opacity-100');
-                    imgA.classList.remove('opacity-100');
-                    imgA.classList.add('opacity-0');
-                    cardActiveLayers[itemId] = 'B';
-                } else {
-                    imgA.src = nextSrc;
-                    imgA.classList.remove('opacity-0');
-                    imgA.classList.add('opacity-100');
-                    imgB.classList.remove('opacity-100');
-                    imgB.classList.add('opacity-0');
-                    cardActiveLayers[itemId] = 'A';
-                }
+            if (targetImg) {
+                targetImg.style.opacity = '0.35';
+                setTimeout(() => {
+                    targetImg.src = item.images[idx];
+                    targetImg.style.opacity = '1';
+                }, 160);
             }
 
             if (badge) {
@@ -1059,109 +1090,65 @@
                 safeLucideInit();
             }
 
-            const dots = document.querySelectorAll(`.card-dot-${itemId}`);
             dots.forEach((dot, dIdx) => {
                 if (dIdx === idx) {
-                    dot.className = `card-dot-${itemId} w-3 h-1.5 rounded-full bg-msOrange transition-all duration-300`;
+                    dot.classList.remove('bg-white/50', 'w-1.5');
+                    dot.classList.add('bg-msOrange', 'w-3');
                 } else {
-                    dot.className = `card-dot-${itemId} w-1.5 h-1.5 rounded-full bg-white/50 transition-all duration-300`;
+                    dot.classList.remove('bg-msOrange', 'w-3');
+                    dot.classList.add('bg-white/50', 'w-1.5');
                 }
             });
-        }
-
-        function attachSwipeListener(element, onSwipeLeft, onSwipeRight) {
-            let startX = 0;
-            let startY = 0;
-            let endX = 0;
-            let endY = 0;
-
-            element.addEventListener('touchstart', (e) => {
-                startX = e.changedTouches[0].screenX;
-                startY = e.changedTouches[0].screenY;
-            }, { passive: true });
-
-            element.addEventListener('touchend', (e) => {
-                endX = e.changedTouches[0].screenX;
-                endY = e.changedTouches[0].screenY;
-                handleGesture();
-            }, { passive: true });
-
-            function handleGesture() {
-                const diffX = endX - startX;
-                const diffY = endY - startY;
-                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
-                    if (diffX < 0) {
-                        onSwipeLeft();
-                    } else {
-                        onSwipeRight();
-                    }
-                }
-            }
-        }
-
-        function safeLucideInit() {
-            try {
-                if (typeof lucide !== 'undefined' && lucide.createIcons) {
-                    lucide.createIcons();
-                }
-            } catch (e) {
-                console.warn("Lucide Icons:", e);
-            }
         }
 
         function applyFilter(cat, btn) {
             const allButtons = document.querySelectorAll('.filter-pill');
             allButtons.forEach(b => {
-                b.classList.remove('bg-msWood', 'text-white', 'wood-shadow');
+                b.classList.remove('bg-msWood-dark', 'text-white', 'wood-shadow');
                 b.classList.add('bg-msCream-300', 'text-msWood-deep');
-                b.setAttribute('aria-selected', 'false');
             });
 
-            btn.classList.add('bg-msWood', 'text-white', 'wood-shadow');
+            btn.classList.add('bg-msWood-dark', 'text-white', 'wood-shadow');
             btn.classList.remove('bg-msCream-300', 'text-msWood-deep');
-            btn.setAttribute('aria-selected', 'true');
 
             if (cat === 'todos') {
                 renderModels(modelsData);
             } else {
-                const filtered = modelsData.filter(m => m.category === cat);
-                renderModels(filtered);
+                renderModels(modelsData.filter(m => m.category === cat));
             }
         }
 
-        function openDrawer() {
-            const overlay = document.getElementById('drawerOverlay');
-            const sidebar = document.getElementById('drawerSidebar');
-            const trigger = document.getElementById('openDrawerBtn');
+        // ==================== MODAL DE DETALLE Y TRANSPORTE ====================
+        let currentModalItem = null;
+        let currentModalImgIndex = 0;
 
-            overlay.classList.remove('opacity-0', 'pointer-events-none');
-            overlay.classList.add('opacity-100', 'pointer-events-auto');
-            sidebar.classList.remove('translate-x-full');
-            sidebar.classList.add('translate-x-0');
-            document.body.classList.add('no-scroll');
+        function updateModalImage() {
+            if (!currentModalItem) return;
+            const modalImg = document.getElementById('mImg');
+            const badgeText = document.getElementById('modalPhotoIndex');
+            const total = currentModalItem.images ? currentModalItem.images.length : 1;
 
-            if (trigger) trigger.setAttribute('aria-expanded', 'true');
+            modalImg.style.opacity = '0.3';
             setTimeout(() => {
-                const closeBtn = document.getElementById('closeDrawerBtn');
-                if (closeBtn) closeBtn.focus();
-            }, 100);
+                modalImg.src = currentModalItem.images[currentModalImgIndex];
+                modalImg.style.opacity = '1';
+            }, 160);
+
+            if (badgeText) badgeText.textContent = `${currentModalImgIndex + 1} / ${total}`;
         }
 
-        function closeDrawer() {
-            const overlay = document.getElementById('drawerOverlay');
-            const sidebar = document.getElementById('drawerSidebar');
-            const trigger = document.getElementById('openDrawerBtn');
+        function prevModalPhoto(e) {
+            if (e) e.stopPropagation();
+            if (!currentModalItem || currentModalItem.images.length <= 1) return;
+            currentModalImgIndex = (currentModalImgIndex - 1 + currentModalItem.images.length) % currentModalItem.images.length;
+            updateModalImage();
+        }
 
-            overlay.classList.add('opacity-0', 'pointer-events-none');
-            overlay.classList.remove('opacity-100', 'pointer-events-auto');
-            sidebar.classList.add('translate-x-full');
-            sidebar.classList.remove('translate-x-0');
-            document.body.classList.remove('no-scroll');
-
-            if (trigger) {
-                trigger.setAttribute('aria-expanded', 'false');
-                trigger.focus();
-            }
+        function nextModalPhoto(e) {
+            if (e) e.stopPropagation();
+            if (!currentModalItem || currentModalItem.images.length <= 1) return;
+            currentModalImgIndex = (currentModalImgIndex + 1) % currentModalItem.images.length;
+            updateModalImage();
         }
 
         function updateTransportWhatsAppUrl() {
@@ -1169,69 +1156,16 @@
             const userLoc = input ? input.value.trim() : '';
             const locationText = userLoc !== '' ? userLoc : '(su ubicación)';
             const textMsg = encodeURIComponent(`Hola, me comunico para solicitar un estimado del traslado hasta ${locationText}`);
-            const btn = document.getElementById('mWaBtn');
-            btn.href = `https://wa.me/5493764378882?text=${textMsg}`;
-            btn.onclick = () => trackLead('Modal Transporte WhatsApp Clic', { destino: locationText });
-        }
-
-        let currentModalItem = null;
-        let currentModalImgIndex = 0;
-        let modalActiveLayer = 'A';
-
-        function updateModalImage() {
-            if (!currentModalItem) return;
-            const imgA = document.getElementById('mImgA');
-            const imgB = document.getElementById('mImgB');
-            const badgeText = document.getElementById('modalPhotoIndex');
-            const total = currentModalItem.images ? currentModalItem.images.length : 1;
-            const nextSrc = currentModalItem.images[currentModalImgIndex];
-
-            if (imgA && imgB) {
-                if (modalActiveLayer === 'A') {
-                    imgB.src = nextSrc;
-                    imgB.classList.remove('opacity-0');
-                    imgB.classList.add('opacity-100');
-                    imgA.classList.remove('opacity-100');
-                    imgA.classList.add('opacity-0');
-                    modalActiveLayer = 'B';
-                } else {
-                    imgA.src = nextSrc;
-                    imgA.classList.remove('opacity-0');
-                    imgA.classList.add('opacity-100');
-                    imgB.classList.remove('opacity-100');
-                    imgB.classList.add('opacity-0');
-                    modalActiveLayer = 'A';
-                }
-            }
-
-            if (badgeText) {
-                badgeText.textContent = `${currentModalImgIndex + 1} / ${total}`;
-            }
-        }
-
-        function prevModalPhoto(e) {
-            if (e && e.stopPropagation) e.stopPropagation();
-            if (!currentModalItem || !currentModalItem.images || currentModalItem.images.length <= 1) return;
-            currentModalImgIndex = (currentModalImgIndex - 1 + currentModalItem.images.length) % currentModalItem.images.length;
-            updateModalImage();
-        }
-
-        function nextModalPhoto(e) {
-            if (e && e.stopPropagation) e.stopPropagation();
-            if (!currentModalItem || !currentModalItem.images || currentModalItem.images.length <= 1) return;
-            currentModalImgIndex = (currentModalImgIndex + 1) % currentModalItem.images.length;
-            updateModalImage();
+            document.getElementById('mWaBtn').href = `https://wa.me/5493764378882?text=${textMsg}`;
         }
 
         function openModelModal(item) {
             currentModalItem = item;
             currentModalImgIndex = 0;
-            modalActiveLayer = 'A';
 
             const overlay = document.getElementById('modalOverlay');
             const box = document.getElementById('modalContainer');
-            const imgA = document.getElementById('mImgA');
-            const imgB = document.getElementById('mImgB');
+            const modalImg = document.getElementById('mImg');
             const transportBox = document.getElementById('transportLocationBox');
             const specsBox = document.getElementById('mSpecsBox');
             const waBtn = document.getElementById('mWaBtn');
@@ -1240,34 +1174,18 @@
             const nextBtn = document.getElementById('modalNextBtn');
             const badge = document.getElementById('modalPhotoBadge');
 
-            const fallbackUrl = item.fallbackImage || 'https://placehold.co/600x400/EADBC8/583115?text=MADERSOL+Pino';
-            const initialImg = (item.images && item.images.length > 0) ? item.images[0] : fallbackUrl;
-            
-            imgA.src = initialImg;
-            imgA.classList.remove('opacity-0');
-            imgA.classList.add('opacity-100');
-            imgB.src = '';
-            imgB.classList.remove('opacity-100');
-            imgB.classList.add('opacity-0');
+            modalImg.onerror = () => { modalImg.src = item.fallbackImage; };
+            modalImg.src = item.images[0];
 
             const hasMultiple = item.images && item.images.length > 1;
-            if (hasMultiple) {
-                prevBtn.classList.remove('hidden');
-                nextBtn.classList.remove('hidden');
-                badge.classList.remove('hidden');
-                document.getElementById('modalPhotoIndex').textContent = `1 / ${item.images.length}`;
-            } else {
-                prevBtn.classList.add('hidden');
-                nextBtn.classList.add('hidden');
-                badge.classList.add('hidden');
-            }
+            prevBtn.classList.toggle('hidden', !hasMultiple);
+            nextBtn.classList.toggle('hidden', !hasMultiple);
+            badge.classList.toggle('hidden', !hasMultiple);
+            if (hasMultiple) document.getElementById('modalPhotoIndex').textContent = `1 / ${item.images.length}`;
 
             document.getElementById('mTitle').textContent = item.title;
             document.getElementById('mTag').textContent = item.categoryLabel;
-            
-            const iconName = item.isTransport ? 'truck' : 'ruler';
-            const labelText = item.isTransport ? 'Servicio:' : 'Medidas:';
-            document.getElementById('mDims').innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 text-msOrange"></i> ${labelText} ${item.dimensions}`;
+            document.getElementById('mDims').innerHTML = `<i data-lucide="${item.isTransport ? 'truck' : 'ruler'}" class="w-4 h-4 text-msOrange"></i> ${item.isTransport ? 'Servicio:' : 'Medidas:'} ${item.dimensions}`;
             document.getElementById('mDelivery').textContent = item.delivery;
             document.getElementById('mDesc').textContent = item.desc;
 
@@ -1286,22 +1204,20 @@
                 document.getElementById('mArea').textContent = item.area;
                 document.getElementById('mRoof').textContent = item.roof;
 
-                const textMsg = encodeURIComponent(`Hola Madersol, vi en su web el modelo "${item.title}" (${item.dimensions}) y me gustaría recibir un presupuesto y tiempos de entrega.`);
+                const textMsg = encodeURIComponent(`Hola Madersol, vi en su web el modelo "${item.title}" (${item.dimensions}) y me gustaría recibir un presupuesto.`);
                 waBtn.href = `https://wa.me/5493764378882?text=${textMsg}`;
-                waBtn.onclick = () => trackLead('Modal Producto WhatsApp Clic', { modelo: item.title });
             }
 
             overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
             setTimeout(() => {
                 overlay.classList.remove('opacity-0');
                 overlay.classList.add('opacity-100');
                 box.classList.remove('scale-95');
                 box.classList.add('scale-100');
-                const closeBtn = document.getElementById('closeModalBtn');
-                if (closeBtn) closeBtn.focus();
             }, 10);
 
-            document.body.classList.add('no-scroll');
+            document.body.style.overflow = 'hidden';
             safeLucideInit();
         }
 
@@ -1317,136 +1233,35 @@
 
             setTimeout(() => {
                 overlay.classList.add('hidden');
-                document.body.classList.remove('no-scroll');
-            }, 300);
+                overlay.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 250);
         }
 
-        function openLightbox() {
-            if (!currentModalItem || !currentModalItem.images) return;
-            const lb = document.getElementById('lightboxOverlay');
-            const lbImg = document.getElementById('lightboxImg');
-            const lbCounter = document.getElementById('lightboxCounter');
-            const modalBox = document.getElementById('modalContainer');
-
-            // Ocultar transitoriamente la tarjeta de la ficha técnica para que no estorbe
-            if (modalBox) modalBox.style.opacity = '0';
-
-            lbImg.src = currentModalItem.images[currentModalImgIndex];
-            lbCounter.textContent = `${currentModalImgIndex + 1} / ${currentModalItem.images.length}`;
-
-            lb.classList.remove('hidden');
-            lb.classList.add('flex');
-            setTimeout(() => {
-                lb.classList.remove('opacity-0');
-                lb.classList.add('opacity-100');
-            }, 10);
-            safeLucideInit();
-        }
-
-        function closeLightbox() {
-            const lb = document.getElementById('lightboxOverlay');
-            const modalBox = document.getElementById('modalContainer');
-
-            lb.classList.add('opacity-0');
-            lb.classList.remove('opacity-100');
-
-            setTimeout(() => {
-                lb.classList.remove('flex');
-                lb.classList.add('hidden');
-                // Restaurar la ficha técnica exactamente donde estaba
-                if (modalBox) modalBox.style.opacity = '1';
-            }, 300);
-        }
-
-        function prevLightboxPhoto(e) {
-            if (e) e.stopPropagation();
-            prevModalPhoto();
-            const lbImg = document.getElementById('lightboxImg');
-            const lbCounter = document.getElementById('lightboxCounter');
-            lbImg.src = currentModalItem.images[currentModalImgIndex];
-            lbCounter.textContent = `${currentModalImgIndex + 1} / ${currentModalItem.images.length}`;
-        }
-
-        function nextLightboxPhoto(e) {
-            if (e) e.stopPropagation();
-            nextModalPhoto();
-            const lbImg = document.getElementById('lightboxImg');
-            const lbCounter = document.getElementById('lightboxCounter');
-            lbImg.src = currentModalItem.images[currentModalImgIndex];
-            lbCounter.textContent = `${currentModalImgIndex + 1} / ${currentModalItem.images.length}`;
-        }
-
-        function handleDrawerSubmit(e) {
+        // Formulario de cotización unificado en sección Contacto
+        function handleQuoteSubmit(e) {
             e.preventDefault();
             const name = document.getElementById('formName').value.trim();
             const phone = document.getElementById('formPhone').value.trim();
             const type = document.getElementById('formType').value;
+            const location = document.getElementById('formLocation').value.trim();
             const comments = document.getElementById('formComments').value.trim();
 
-            trackLead('Formulario Cotizacion Enviado', { rubro: type, cliente: name });
-
-            const message = `Hola Madersol! Mi nombre es ${name}.%0A%0A*Consulta desde la web:*%0A- Servicio: ${type}%0A- Teléfono: ${phone}%0A- Detalles / Ubicación: ${comments || 'A coordinar'}`;
-            const waUrl = `https://wa.me/5493764378882?text=${message}`;
-            window.open(waUrl, '_blank');
-            closeDrawer();
+            const message = `Hola Madersol! Mi nombre es ${name}.%0A%0A*Solicitud de Cotización desde la web:*%0A- Servicio / Modelo: ${type}%0A- Teléfono: ${phone}%0A- Localidad: ${location || 'A definir'}%0A- Detalles: ${comments || 'Sin comentarios adicionales'}`;
+            window.open(`https://wa.me/5493764378882?text=${message}`, '_blank');
         }
 
-        function toggleTechSupport() {
-            const box = document.getElementById('techSupportBox');
-            const icon = document.getElementById('techSupportIcon');
-            if (!box) return;
-
-            const isClosed = box.classList.contains('hidden');
-            if (isClosed) {
-                box.classList.remove('hidden');
-                if (icon) icon.classList.add('rotate-180');
-            } else {
-                box.classList.add('hidden');
-                if (icon) icon.classList.remove('rotate-180');
+        function safeLucideInit() {
+            if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                lucide.createIcons();
             }
-        }
-
-        function sendTechnicalFeedback() {
-            const textarea = document.getElementById('techIssueInput');
-            const issueText = textarea ? textarea.value.trim() : '';
-            
-            if (!issueText) {
-                alert('Por favor, escribí tu sugerencia o describí el problema antes de enviar.');
-                if (textarea) textarea.focus();
-                return;
-            }
-
-            const deviceDetail = navigator.userAgentData?.mobile ? 'Dispositivo Móvil' : 'Computadora / Navegador';
-            const message = `*Reporte para Soporte Técnico Web*%0A%0A*Detalle del mensaje:*%0A"${encodeURIComponent(issueText)}"%0A%0A*Dispositivo:* ${encodeURIComponent(deviceDetail)}`;
-            const waUrl = `https://wa.me/5493758507458?text=${message}`;
-            window.open(waUrl, '_blank');
-
-            textarea.value = '';
-            toggleTechSupport();
         }
 
         document.addEventListener('keydown', (e) => {
-            const lb = document.getElementById('lightboxOverlay');
-            const isLightboxOpen = lb && !lb.classList.contains('hidden');
-
-            if (e.key === 'Escape') {
-                if (isLightboxOpen) {
-                    closeLightbox();
-                } else {
-                    closeDrawer();
-                    closeModelModal();
-                }
-            }
-
+            if (e.key === 'Escape') closeModelModal();
             if (currentModalItem) {
-                if (e.key === 'ArrowLeft') {
-                    if (isLightboxOpen) prevLightboxPhoto();
-                    else prevModalPhoto();
-                }
-                if (e.key === 'ArrowRight') {
-                    if (isLightboxOpen) nextLightboxPhoto();
-                    else nextModalPhoto();
-                }
+                if (e.key === 'ArrowLeft') prevModalPhoto();
+                if (e.key === 'ArrowRight') nextModalPhoto();
             }
         });
 
@@ -1454,27 +1269,8 @@
             renderModels(modelsData);
             const yearEl = document.getElementById('yearSpan');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
-            startHeroRotator();
-
-            const modalImgContainer = document.getElementById('modalImageContainer');
-            if (modalImgContainer) {
-                attachSwipeListener(modalImgContainer, 
-                    () => nextModalPhoto(), 
-                    () => prevModalPhoto()
-                );
-            }
-
-            const lbOverlay = document.getElementById('lightboxOverlay');
-            if (lbOverlay) {
-                attachSwipeListener(lbOverlay, 
-                    () => nextLightboxPhoto(), 
-                    () => prevLightboxPhoto()
-                );
-            }
-
             safeLucideInit();
         });
     </script>
 </body>
 </html>
-
